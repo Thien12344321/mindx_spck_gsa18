@@ -110,6 +110,6 @@ signupForm.addEventListener("submit", function (event) {
 
     alert("Đăng ký thành công!");
 
-    window.location.href = "../login.html"
+    window.location.href = "login.html"
 
 });
