@@ -40,6 +40,6 @@ loginForm.addEventListener("submit", function (event) {
 
     localStorage.setItem("currentUser", user.username);
     alert("Đăng nhập thành công!");
-    window.location.href = "../index.html";
+    window.location.href = "/index.html";
 
 });
