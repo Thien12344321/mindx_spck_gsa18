@@ -9,25 +9,13 @@ loginForm.addEventListener("submit", function (event) {
 
     let users = JSON.parse(localStorage.getItem("users")) || [];
 
-    let user = null;
-
-    // Tìm email
-    for (let i = 0; i < users.length; i++) {
-
-        if (users[i].email === email) {
-
-            user = users[i]
-            break;
-
-        }
-
-    }
+    // Tìm user ngắn gọn bằng .find()
+    let user = users.find(u => u.email === email);
 
     // Email chưa tồn tại
-    if (user === null) {
+    if (!user) {
         alert("Email chưa được đăng ký.");
         return;
-
     }
 
     // Sai mật khẩu
@@ -37,9 +25,13 @@ loginForm.addEventListener("submit", function (event) {
     }
 
     // Đăng nhập thành công
-
-    localStorage.setItem("currentUser", user.username);
+    localStorage.setItem("currentUser", JSON.stringify(user));
     alert("Đăng nhập thành công!");
-    window.location.href = "/index.html";
 
+    // Sửa đường dẫn ở đây:
+    // 1. Nếu login.html và index.html CÙNG thư mục gốc:
+    window.location.href = "index.html"; // hoặc "./index.html"
+
+    // 2. NẾU file login.html nằm trong thư mục con (ví dụ: pages/login.html):
+    // Giữ nguyên: window.location.href = "../index.html";
 });
