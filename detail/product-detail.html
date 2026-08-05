@@ -4,29 +4,37 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chi tiết sản phẩm iPhone | iZone</title> 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+    <title>Chi tiết sản phẩm iPhone | iZone</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
     <link rel="stylesheet" href="../css/product.css">
 </head>
 
 <body>
-    <nav class="navbar navbar-expand-lg bg-white shadow-sm">
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm fixed-top">
         <div class="container">
-            <a class="navbar-brand fw-bold" href="../index.html"> iZone</a>
+            <a class="navbar-brand fw-bold" href="../index.html">
+                 iZone
+            </a>
+
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
                 <span class="navbar-toggler-icon"></span>
             </button>
+
             <div class="collapse navbar-collapse" id="navbarContent">
                 <form class="d-flex mx-auto" style="width: 400px;">
                     <input class="form-control" type="search" placeholder="Tìm kiếm iPhone...">
                 </form>
+
                 <ul class="navbar-nav ms-auto align-items-center">
                     <li class="nav-item me-3">
                         <a class="nav-link" href="../cart.html">Giỏ hàng</a>
                     </li>
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Tài khoản</a>
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Tài
+                            khoản</a>
                         <ul class="dropdown-menu dropdown-menu-end">
                             <li><a class="dropdown-item" href="../login.html">Đăng nhập</a></li>
                             <li><a class="dropdown-item" href="../sign-up.html">Đăng ký</a></li>
@@ -37,70 +45,323 @@
         </div>
     </nav>
 
+    <!-- TOÀN BỘ NỘI DUNG CHI TIẾT SẢN PHẨM -->
     <div class="product-detail-container">
-        <div class="detail-left">
-            <div class="main-image-box">
-                <img id="main-product-img" src="" alt="Ảnh sản phẩm">
-            </div>
 
-            <div class="thumbnail-slider-container">
-                <button type="button" class="slider-btn btn-prev" id="slide-left-btn">❮</button>
-                
-                <div class="thumbnail-track">
-                    <div id="thumbnail-list" class="thumbnail-list">
-                        </div>
+        <!-- KHỐI HÌNH ẢNH VÀ THÔNG TIN CHÍNH -->
+        <div class="product-hero-box">
+
+            <!-- GALLERY ẢNH LỚN + THUMBNAIL -->
+            <div class="detail-left">
+                <div class="main-image-box">
+                    <img id="main-product-img" src="" alt="Ảnh sản phẩm">
                 </div>
-                
-                <button type="button" class="slider-btn btn-next" id="slide-right-btn">❯</button>
+
+                <div class="thumbnail-slider-container">
+                    <button type="button" class="slider-btn btn-prev" id="slide-left-btn">❮</button>
+                    <div class="thumbnail-track">
+                        <div id="thumbnail-list" class="thumbnail-list">
+                            <!-- Danh sách ảnh nhỏ -->
+                        </div>
+                    </div>
+                    <button type="button" class="slider-btn btn-next" id="slide-right-btn">❯</button>
+                </div>
+            </div>
+
+            <!-- THÔNG TIN MUA HÀNG -->
+            <div class="detail-right">
+                <h1 id="product-title" class="product-title">Tên sản phẩm</h1>
+
+                <div class="product-rating">
+                    <span class="stars">⭐⭐⭐⭐⭐</span>
+                    <span class="rating-text" id="header-rating-count">(0 đánh giá)</span>
+                    <span class="status-badge">Còn hàng</span>
+                </div>
+
+                <div class="product-price-box">
+                    <span id="current-price" class="current-price">0đ</span>
+                    <span id="old-price" class="old-price">0đ</span>
+                </div>
+
+                <div class="option-section">
+                    <p class="option-title">Phiên bản:</p>
+                    <div id="storage-group" class="option-group">
+                        <!-- Nút dung lượng -->
+                    </div>
+                </div>
+
+                <div class="option-section">
+                    <p class="option-title">Màu sắc:</p>
+                    <div id="color-grid" class="color-grid">
+                        <!-- Các ô chọn màu -->
+                    </div>
+                </div>
+
+                <!-- KHỐI ƯU ĐÃI & CAM KẾT MỚI (LÀM ĐẦY ĐẶN TRANG) -->
+                <div class="policy-commit-box">
+                    <div class="policy-item">
+                        <span class="icon">🚚</span>
+                        <span>Miễn phí giao hàng toàn quốc</span>
+                    </div>
+                    <div class="policy-item">
+                        <span class="icon">🛡️</span>
+                        <span>Bảo hành 12 tháng chính hãng Apple</span>
+                    </div>
+                    <div class="policy-item">
+                        <span class="icon">🔄</span>
+                        <span>1 đổi 1 trong 30 ngày nếu có lỗi</span>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button type="button" class="btn-buy-now" id="btn-buy-now">MUA NGAY</button>
+                    <button type="button" class="btn-add-cart" id="btn-add-cart">Thêm vào giỏ</button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ĐẶC ĐIỂM NỔI BẬT -->
+        <div class="product-highlights-box">
+            <h2 class="box-title">✨ Đặc điểm nổi bật</h2>
+            <div id="product-highlights" class="highlights-content">
+                <!-- JS tự đổ danh sách <ul><li> vào đây -->
             </div>
         </div>
 
-        <div class="detail-right">
-            <h1 id="product-title" class="product-title">Đang tải tên sản phẩm...</h1>
+        <!-- MÔ TẢ VÀ THÔNG SỐ KỸ THUẬT -->
+        <div class="product-info-grid">
 
-            <div class="product-rating">
-                <span class="stars">⭐⭐⭐⭐⭐</span>
-                <span class="rating-text">(5 đánh giá)</span>
+            <!-- MÔ TẢ SẢN PHẨM -->
+            <div class="product-description-box">
+                <h2 class="box-title">📖 Mô tả sản phẩm</h2>
+                <div id="product-description" class="description-content">
+                    <!-- JS tự đổ bài viết mô tả vào đây -->
+                </div>
             </div>
 
-            <div class="product-price-box">
-                <span id="current-price" class="current-price">0đ</span>
-                <span id="old-price" class="old-price">0đ</span>
+            <!-- THÔNG SỐ KỸ THUẬT (SỬ DỤNG GRID THEO ẢNH MAU) -->
+            <div class="product-specs-box">
+                <h2 class="box-title">⚙️ Thông số kỹ thuật</h2>
+                <div id="product-specifications" class="specs-grid-table">
+                    <!-- JS tự đổ các div .spec-row vào đây -->
+                </div>
             </div>
 
-            <div class="option-section">
-                <p class="option-title">Chọn phiên bản dung lượng:</p>
-                <div id="storage-group" class="option-group">
+        </div>
+
+        <!-- ĐÁNH GIÁ TRUNG BÌNH -->
+        <div class="product-rating-box">
+            <h2 class="box-title">⭐ Đánh giá & Nhận xét</h2>
+
+            <div class="rating-summary-content">
+                <div class="rating-score-left">
+                    <div id="rating-average" class="average-score">0.0</div>
+                    <div id="rating-stars-summary" class="average-stars">⭐⭐⭐⭐⭐</div>
+                    <div id="rating-total" class="total-reviews">(0 đánh giá)</div>
+                </div>
+
+                <div id="rating-breakdown" class="rating-bars-right">
+                    <div class="bar-item">
+                        <span class="star-label">5 ★</span>
+                        <div class="progress-bar">
+                            <div id="fill-5-star" class="progress-fill"></div>
+                        </div>
+                        <span id="percent-5-star" class="percent-text">0%</span>
                     </div>
-            </div>
-
-            <div class="option-section">
-                <p class="option-title">Chọn màu sắc:</p>
-                <div id="color-grid" class="color-grid">
+                    <div class="bar-item">
+                        <span class="star-label">4 ★</span>
+                        <div class="progress-bar">
+                            <div id="fill-4-star" class="progress-fill"></div>
+                        </div>
+                        <span id="percent-4-star" class="percent-text">0%</span>
                     </div>
-            </div>
-
-            <div class="action-buttons">
-                <button class="btn-buy-now" onclick="alert('Đã bấm Mua ngay!')">MUA NGAY</button>
-                <button class="btn-add-cart" onclick="alert('Đã thêm vào giỏ hàng!')">Thêm vào giỏ</button>
+                    <div class="bar-item">
+                        <span class="star-label">3 ★</span>
+                        <div class="progress-bar">
+                            <div id="fill-3-star" class="progress-fill"></div>
+                        </div>
+                        <span id="percent-3-star" class="percent-text">0%</span>
+                    </div>
+                    <div class="bar-item">
+                        <span class="star-label">2 ★</span>
+                        <div class="progress-bar">
+                            <div id="fill-2-star" class="progress-fill"></div>
+                        </div>
+                        <span id="percent-2-star" class="percent-text">0%</span>
+                    </div>
+                    <div class="bar-item">
+                        <span class="star-label">1 ★</span>
+                        <div class="progress-bar">
+                            <div id="fill-1-star" class="progress-fill"></div>
+                        </div>
+                        <span id="percent-1-star" class="percent-text">0%</span>
+                    </div>
+                </div>
             </div>
         </div>
+
+        <!-- FORM VIẾT BÌNH LUẬN -->
+        <div class="comment-form-box">
+            <h3 class="box-subtitle">Viết đánh giá của bạn</h3>
+            <form id="comment-form" class="comment-form">
+                <div class="form-group">
+                    <label for="comment-user-name" class="form-label">Họ và tên:</label>
+                    <input type="text" id="comment-user-name" class="form-control" placeholder="Nhập tên của bạn"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="comment-rating-select" class="form-label">Đánh giá:</label>
+                    <select id="comment-rating-select" class="form-select" required>
+                        <option value="5">5 ★ - Rất hài lòng</option>
+                        <option value="4">4 ★ - Hài lòng</option>
+                        <option value="3">3 ★ - Bình thường</option>
+                        <option value="2">2 ★ - Không hài lòng</option>
+                        <option value="1">1 ★ - Rất tệ</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="comment-content" class="form-label">Nội dung bình luận:</label>
+                    <textarea id="comment-content" class="form-control" rows="4"
+                        placeholder="Cảm nhận của bạn về sản phẩm..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit-comment">Gửi bình luận</button>
+            </form>
+        </div>
+
+        <!-- DANH SÁCH BÌNH LUẬN TỪ KHÁCH HÀNG -->
+        <div class="comments-list-box">
+            <h3 class="box-subtitle">Khách hàng bình luận</h3>
+            <div id="comments-list" class="comments-list">
+                <!-- Danh sách bình luận -->
+            </div>
+        </div>
+
+        <!-- SẢN PHẨM HOT / NỔI BẬT -->
+        <div class="related-products-box">
+            <div class="section-header-flex">
+                <h2 class="box-title mb-0">🔥 Sản phẩm HOT bán chạy</h2>
+                <a href="../index.html" class="view-more-link">Xem tất cả ❯</a>
+            </div>
+
+            <div id="related-products-grid" class="related-products-grid">
+
+                <!-- CARD 1 -->
+                <a href="./product-detail.html?id=17pro-512" class="product-card">
+                    <span class="hot-badge">HOT</span>
+                    <div class="card-img">
+                        <img src="../img/ip17-promax-orange.webp" alt="iPhone 17 Pro 512GB">
+                    </div>
+                    <h3 class="rel-title">iPhone 17 Pro 512GB</h3>
+
+                    <div class="card-price-box">
+                        <span class="price-current">34.990.000đ</span>
+                        <span class="price-old">36.990.000đ</span>
+                    </div>
+
+                    <div class="price-save">
+                        Tiết kiệm 2.000.000đ
+                    </div>
+                </a>
+
+                <!-- CARD 2 -->
+                <a href="./product-detail.html?id=16promax-256" class="product-card">
+                    <span class="hot-badge">HOT</span>
+                    <div class="card-img">
+                        <img src="../img/ip16-promax-dessert.webp" alt="iPhone 16 Pro Max 256GB">
+                    </div>
+                    <h3 class="rel-title">iPhone 16 Pro Max 256GB</h3>
+
+                    <div class="card-price-box">
+                        <span class="price-current">29.490.000đ</span>
+                        <span class="price-old">31.990.000đ</span>
+                    </div>
+
+                    <div class="price-save">
+                        Tiết kiệm 2.500.000đ
+                    </div>
+                </a>
+
+                <!-- CARD 3: ỐP LƯNG IPHONE 17 -->
+                <a href="./product-detail.html?id=op-ip17-apple-silicone-magsafe" class="product-card">
+                    <span class="hot-badge">BEST SELLER</span>
+                    <div class="card-img">
+                        <img src="../img/op17-1.webp" alt="Ốp lưng MagSafe iPhone 17 Series">
+                    </div>
+                    <h3 class="rel-title">Ốp lưng iPhone 17 Apple Silicone With Magsafe</h3>
+
+                    <div class="card-price-box">
+                        <span class="price-current">1.400.000đ</span>
+                    </div>
+
+                </a>
+
+                <!-- CARD 4: CỦ SẠC 25W TYPE-C -->
+                <a href="./product-detail.html?id=sac-25w-typec" class="product-card">
+                    <span class="hot-badge">HOT</span>
+                    <div class="card-img">
+                        <img src="../img/capsac-3.webp" alt="Củ sạc nhanh 25W Type-C">
+                    </div>
+                    <h3 class="rel-title">Sạc Xiaomi cổng USB-A 120W kèm cáp Type-C</h3>
+
+                    <div class="card-price-box">
+                        <span class="price-current">1.290.000đ</span>
+                        <span class="price-old">1.500.000đ</span>
+                    </div>
+
+                    <div class="price-save">
+                        Tiết kiệm 210.000đ
+                    </div>
+                </a>
+
+            </div>
+        </div>
+
     </div>
 
-    <div class="product-bottom-info-container container my-5">
-        <div class="row g-4">
-            <div class="col-lg-8">
-                <div id="product-description-section" class="bg-white p-4 rounded-4 shadow-sm">
-                    </div>
+    <!-- FOOTER -->
+    <footer class="footer-home">
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>iZone Store</h3>
+                <p>Chuyên cung cấp các dòng iPhone chính hãng với mức giá tốt và bảo hành uy tín.</p>
             </div>
-            
-            <div class="col-lg-4">
-                <div id="product-specifications-section" class="bg-white p-4 rounded-4 shadow-sm">
-                    </div>
+
+            <div class="footer-column">
+                <h3>Sản phẩm</h3>
+                <a href="../index.html">iPhone 17 Series</a>
+                <a href="../home-16.html">iPhone 16 Series</a>
+                <a href="../home-15.html">iPhone 15 Series</a>
+                <a href="../home-14.html">iPhone 14 Series</a>
+                <a href="../home-13.html">iPhone 13 Series</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Hỗ trợ</h3>
+                <a href="#">Liên hệ</a>
+                <a href="#">Chính sách bảo hành</a>
+                <a href="#">Điều khoản</a>
+                <a href="#">Câu hỏi thường gặp</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Thông tin</h3>
+                <p>📍 Hà Nội, Việt Nam</p>
+                <p>📞 0349 991 878</p>
+                <p>✉ ipstore@gmail.com</p>
             </div>
         </div>
-    </div>
+        <hr>
+        <p class="copyright">© 2026 iZone Store. All Rights Reserved.</p>
+    </footer>
 
+
+    
+    <script src="../js/cart.js"></script>
     <script src="../js/product-detail.js"></script>
 </body>
+
 </html>
