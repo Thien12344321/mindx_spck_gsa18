@@ -30,7 +30,7 @@ loginForm.addEventListener("submit", function (event) {
 
     // Sửa đường dẫn ở đây:
     // 1. Nếu login.html và index.html CÙNG thư mục gốc:
-    window.location.href = "../index.html"; // hoặc "./index.html"
+    window.location.href = "index.html"; // hoặc "./index.html"
 
     // 2. NẾU file login.html nằm trong thư mục con (ví dụ: pages/login.html):
     // Giữ nguyên: window.location.href = "../index.html";
