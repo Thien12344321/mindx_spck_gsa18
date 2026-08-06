@@ -374,8 +374,16 @@ const databaseProducts = {
     ],
     thumbnails: [
         "../img/ip17-promax-orange.webp",
-        "../img/ip17-promax-detail1.webp"
-        // ... các ảnh khác
+        "../img/ip17-promax-detail1.webp",
+        "../img/ip17-promax-detail2.webp",
+        "../img/ip17-promax-detail3.webp",
+        "../img/ip17-promax-detail4.webp",
+        "../img/ip17-promax-detail5.webp",
+        "../img/ip17-promax-detail6.webp",
+        "../img/ip17-promax-detail7.webp",
+        "../img/ip17-promax-detail8.webp",
+        "../img/ip17-promax-detail9.webp",
+        "../img/help.webp"
     ],
 
     // ================= THÊM MỚI TỪ ĐÂY =================
@@ -393,7 +401,7 @@ const databaseProducts = {
     // Dùng template literal (dấu ` `) để dễ viết nhiều dòng có thẻ HTML bên trong
     description: `
         <p><strong>iPhone 17 Pro</strong> đánh dấu một bước nhảy vọt về công nghệ với thiết kế Titanium hoàn toàn mới, mang lại cảm giác cầm nắm nhẹ nhàng nhưng vô cùng chắc chắn. Viền màn hình siêu mỏng giúp tối ưu không gian hiển thị mà không làm tăng kích thước tổng thể của máy.</p>
-        <img src="../img/ip17-pro-desc-1.webp" alt="Thiết kế iPhone 17 Pro">
+        <img src="../img/ip17-promax-detail2.webp" alt="Thiết kế iPhone 17 Pro">
         <p>Sức mạnh cốt lõi đến từ con chip <strong>A19 Pro</strong> được sản xuất trên tiến trình 3nm thế hệ thứ 2, cho phép xử lý mượt mà mọi tựa game AAA và các tác vụ AI phức tạp nhất. Hệ thống camera được nâng cấp toàn diện, đặc biệt là khả năng zoom quang học ấn tượng, giúp bạn bắt trọn mọi khoảnh khắc.</p>
     `,
 
