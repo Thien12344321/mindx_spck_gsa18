@@ -15,23 +15,7 @@ async function layRoleUser(user) {
     }
 }
 
-function setHienThiGioHang(hienThi) {
-    // Tìm link hoặc nút liên quan tới giỏ hàng trên navbar
-    const elements = document.querySelectorAll(
-        'a[href*="../cart.html"], [data-cart-btn], #cart-btn, #btn-cart'
-    );
 
-    elements.forEach((el) => {
-        const target = el.closest("li.nav-item") || el;
-        if (hienThi) {
-            target.classList.remove("d-none");
-            target.style.removeProperty("display");
-        } else {
-            target.classList.add("d-none");
-            target.style.setProperty("display", "none", "important");
-        }
-    });
-}
 
 onAuthStateChanged(auth, async (user) => {
     if (!accountMenu) return;
@@ -75,7 +59,7 @@ onAuthStateChanged(auth, async (user) => {
         setHienThiGioHang(true);
 
         accountMenu.innerHTML = `
-            <li><a class="dropdown-item" href="../login.html">Đăng nhập</a></li>
+            <li><a class="dropdown-item" href="index.html">Đăng nhập</a></li>
             <li><a class="dropdown-item" href="../sign-up.html">Đăng ký</a></li>
         `;
     }
