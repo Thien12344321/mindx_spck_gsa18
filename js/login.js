@@ -23,7 +23,7 @@ async function chuyenHuongTheoRole(user) {
     sessionStorage.removeItem("redirectAfterLogin");
 
     if (role === "admin") {
-        window.location.href = "../admin.html";
+        window.location.href = "admin.html";
         return;
     }
 
@@ -32,7 +32,7 @@ async function chuyenHuongTheoRole(user) {
         return;
     }
 
-    window.location.href = "/index.html";
+    window.location.href = "index.html";
 }
 // --- XỬ LÝ ĐĂNG NHẬP BẰNG EMAIL & MẬT KHẨU ---
 const loginForm = document.getElementById("login-form");
