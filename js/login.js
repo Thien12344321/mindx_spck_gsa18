@@ -5,35 +5,35 @@ import {
 } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js";
 import { auth, layThongTinVaRole } from "./auth-role.js";
 
-
-
+// File này nằm trong js/ nên "../" là thư mục gốc của project.
+// Cách này chạy đúng cả trên máy lẫn GitHub Pages.
+const trang = (ten) => new URL("../" + ten, import.meta.url).href;
 
 async function chuyenHuongTheoRole(user) {
     const info = await layThongTinVaRole(user);
     const role = info && info.role ? info.role : "user";
 
-    // Lưu tạm để trang sau mở lên in ra xem cho dễ debug
-    sessionStorage.setItem("debugLastRole", JSON.stringify({
-        uid: user.uid,
-        email: user.email,
-        role
-    }));
-
-    const redirectUrl = sessionStorage.getItem("redirectAfterLogin");
+    let redirectUrl = sessionStorage.getItem("redirectAfterLogin");
     sessionStorage.removeItem("redirectAfterLogin");
 
+    let dich = trang("index.html");
+
     if (role === "admin") {
-        window.location.href = "admin.html";
-        return;
+        dich = trang("admin.html");
+    } else if (redirectUrl) {
+        // Bỏ "/" hoặc "../" thừa ở đầu (trừ khi đã là đường dẫn đầy đủ)
+        const goc = new URL("../", import.meta.url);
+        if (redirectUrl.startsWith("http") || redirectUrl.startsWith(goc.pathname) && goc.pathname !== "/") {
+            dich = new URL(redirectUrl, goc).href;
+        } else {
+            dich = trang(redirectUrl.replace(/^(\.\.\/|\.\/|\/)+/, ""));
+        }
     }
 
-    if (redirectUrl) {
-        window.location.href = redirectUrl;
-        return;
-    }
-
-    window.location.href = "index.html";
+    console.log("Chuyển tới:", dich, "| đã lưu trước đó:", redirectUrl);
+    window.location.href = dich;
 }
+
 // --- XỬ LÝ ĐĂNG NHẬP BẰNG EMAIL & MẬT KHẨU ---
 const loginForm = document.getElementById("login-form");
 
