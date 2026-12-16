@@ -16,7 +16,6 @@ async function layRoleUser(user) {
 }
 
 
-
 onAuthStateChanged(auth, async (user) => {
     if (!accountMenu) return;
 
@@ -24,8 +23,6 @@ onAuthStateChanged(auth, async (user) => {
         const role = await layRoleUser(user);
 
         if (role === "admin") {
-            // Admin trên trang chủ/trang user: ẩn giỏ hàng, bỏ trang cá nhân, giữ trang quản trị + đăng nhập + đăng xuất
-            setHienThiGioHang(false);
 
             accountMenu.innerHTML = `
                 <li><span class="dropdown-item-text fw-bold text-muted small">${user.email} (Admin)</span></li>
@@ -34,8 +31,6 @@ onAuthStateChanged(auth, async (user) => {
                 <li><button class="dropdown-item text-danger" id="btn-logout">Đăng xuất</button></li>
             `;
         } else {
-            // User thường: hiện giỏ hàng đầy đủ
-            setHienThiGioHang(true);
 
             accountMenu.innerHTML = `
                 <li><span class="dropdown-item-text fw-bold text-muted small">${user.email}</span></li>
@@ -59,7 +54,7 @@ onAuthStateChanged(auth, async (user) => {
         setHienThiGioHang(true);
 
         accountMenu.innerHTML = `
-            <li><a class="dropdown-item" href="index.html">Đăng nhập</a></li>
+            <li><a class="dropdown-item" href="../login.html">Đăng nhập</a></li>
             <li><a class="dropdown-item" href="../sign-up.html">Đăng ký</a></li>
         `;
     }
