@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản trị hệ thống - iZone</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./css/admin.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR ADMIN -->
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm fixed-top">
+        <div class="container">
+
+            <a class="navbar-brand fw-bold" href="./admin.html">
+                 iZone <span class="badge bg-dark ms-1 fw-normal" style="font-size: 0.72rem;">Admin</span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <ul class="navbar-nav ms-auto align-items-center gap-2">
+
+                    <li class="nav-item">
+                        <span class="text-muted small d-none d-lg-inline me-1" id="admin-greeting">Đang kiểm tra
+                            quyền...</span>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="./index.html" target="_blank"
+                            class="btn btn-sm btn-outline-secondary rounded-pill px-3">
+                            Xem cửa hàng ↗
+                        </a>
+                    </li>
+
+                    <li class="nav-item dropdown" id="account-dropdown-container">
+                        <a class="nav-link dropdown-toggle fw-semibold" href="#" role="button"
+                            data-bs-toggle="dropdown">
+                            Quản trị
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" id="account-menu">
+                            <li>
+                                <button type="button" class="dropdown-item text-danger" id="btn-admin-logout">
+                                    Đăng xuất
+                                </button>
+                            </li>
+                        </ul>
+                    </li>
+
+                </ul>
+            </div>
+
+        </div>
+    </nav>
+
+    <!-- NỘI DUNG CHÍNH -->
+    <main class="container py-4 admin-main">
+
+        <!-- 4 THẺ THỐNG KÊ -->
+        <div class="row g-3 mb-4">
+            <div class="col-6 col-lg-3">
+                <div class="stat-card">
+                    <div class="stat-label">Tổng đơn hàng</div>
+                    <div class="stat-value" id="stat-total-orders">0</div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="stat-card">
+                    <div class="stat-label">Chờ xác nhận</div>
+                    <div class="stat-value text-warning" id="stat-pending-orders">0</div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="stat-card">
+                    <div class="stat-label">Doanh thu (tạm tính)</div>
+                    <div class="stat-value text-primary" id="stat-revenue">0đ</div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="stat-card">
+                    <div class="stat-label">Tài khoản đăng ký</div>
+                    <div class="stat-value" id="stat-total-users">0</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB CHUYỂN ĐỔI -->
+        <ul class="nav nav-pills mb-3 gap-2" id="adminTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="orders-tab" data-bs-toggle="pill" data-bs-target="#tab-orders"
+                    type="button">
+                    📦 Quản lý Đơn hàng
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="users-tab" data-bs-toggle="pill" data-bs-target="#tab-users" type="button">
+                    👤 Quản lý Tài khoản & Mật khẩu
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="products-tab" data-bs-toggle="pill" data-bs-target="#tab-products"
+                    type="button">
+                    📱 Quản lý Sản phẩm
+                </button>
+            </li>
+        </ul>
+
+        <div class="tab-content">
+
+            <!-- TAB 1: ĐƠN HÀNG -->
+            <div class="tab-pane fade show active" id="tab-orders">
+                <div class="admin-panel">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                        <h5 class="fw-bold mb-0">Danh sách hóa đơn khách đặt</h5>
+                        <select id="filter-order-status" class="form-select form-select-sm" style="width: 200px;">
+                            <option value="ALL">Tất cả trạng thái</option>
+                            <option value="Chờ xác nhận">Chờ xác nhận</option>
+                            <option value="Đang giao">Đang giao</option>
+                            <option value="Đã giao">Đã giao</option>
+                            <option value="Đã hủy">Đã hủy</option>
+                        </select>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Mã đơn</th>
+                                    <th>Khách hàng</th>
+                                    <th>Sản phẩm</th>
+                                    <th>Tổng tiền</th>
+                                    <th>Trạng thái</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-orders-tbody">
+                                <tr>
+                                    <td colspan="5" class="text-center text-muted py-4">Đang tải danh sách đơn hàng...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: TÀI KHOẢN -->
+            <div class="tab-pane fade" id="tab-users">
+                <div class="admin-panel">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                        <h5 class="fw-bold mb-0">Danh sách người dùng hệ thống</h5>
+                        <span class="text-muted small">Mật khẩu được giải mã từ dữ liệu lưu trữ</span>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Tên người dùng</th>
+                                    <th>Email</th>
+                                    <th>Số điện thoại</th>
+                                    <th>Mật khẩu</th>
+                                    <th>Vai trò</th>
+                                    <th>Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-users-tbody">
+                                <tr>
+                                    <td colspan="6" class="text-center text-muted py-4">Đang tải danh sách người dùng...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: SẢN PHẨM (ẨN / HIỆN BẰNG CỜ TRUE / FALSE) -->
+            <div class="tab-pane fade" id="tab-products">
+                <div class="admin-panel">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                        <div>
+                            <h5 class="fw-bold mb-0">Danh sách sản phẩm cửa hàng</h5>
+                            <span class="text-muted small">Bật/tắt trạng thái hiển thị trên trang khách hàng mà không
+                                cần xóa dữ liệu</span>
+                        </div>
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                        <input type="text" id="filter-product-search" class="form-control form-control-sm"
+                            placeholder="Tìm tên sản phẩm..." style="max-width: 240px;">
+
+                        <select id="filter-product-series" class="form-select form-select-sm" style="width: 170px;">
+                            <option value="ALL">Tất cả dòng máy</option>
+                            <option value="17">iPhone 17</option>
+                            <option value="16">iPhone 16</option>
+                            <option value="15">iPhone 15</option>
+                            <option value="14">iPhone 14</option>
+                            <option value="13">iPhone 13</option>
+                        </select>
+
+                        <select id="filter-product-visibility" class="form-select form-select-sm" style="width: 185px;">
+                            <option value="ALL">Tất cả trạng thái</option>
+                            <option value="true">Đang hiển thị (true)</option>
+                            <option value="false">Đang ẩn (false)</option>
+                        </select>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Hình ảnh</th>
+                                    <th>Tên sản phẩm</th>
+                                    <th>Dòng máy</th>
+                                    <th>Giá tham khảo</th>
+                                    <th>Hiển thị trên web</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-products-tbody">
+                                <tr>
+                                    <td colspan="5" class="text-center text-muted py-4">Đang tải danh sách sản phẩm...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- FOOTER ADMIN ĐỒNG BỘ -->
+    <footer class="admin-footer mt-auto">
+        <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <span class="fw-semibold text-dark"> iZone Admin Panel</span>
+            <span class="text-muted small">© 2026 iZone Store — Hệ thống quản trị nội bộ</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="./js/admin-products.js"></script>
+    <script type="module" src="./js/scroll-top.js"></script>
+    <script type="module" src="./js/admin.js"></script>
+</body>
+
+</html>

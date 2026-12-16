@@ -11,10 +11,14 @@
 </head>
 
 <body>
+    <!-- ==========================================================================================
+     
+                                        NAVBAR
 
-    <!-- NAVBAR -->
+        ==================================================================================================-->
     <nav class="navbar navbar-expand-lg bg-white shadow-sm fixed-top">
         <div class="container">
+
             <a class="navbar-brand fw-bold" href="../index.html">
                  iZone
             </a>
@@ -24,26 +28,57 @@
             </button>
 
             <div class="collapse navbar-collapse" id="navbarContent">
-                <form class="d-flex mx-auto" style="width: 400px;">
-                    <input class="form-control" type="search" placeholder="Tìm kiếm iPhone...">
+                <!-- tim kiem -->
+                <form class="d-flex mx-auto position-relative" style="width: 400px;" id="search-form">
+                    <input class="form-control" type="search" id="search-input" placeholder="Tìm kiếm iPhone..."
+                        autocomplete="off">
+
+                    <!-- KHUNG HIỂN THỊ KẾT QUẢ TÌM KIẾM XỔ XUỐNG -->
+                    <div id="search-dropdown" class="search-dropdown-menu shadow"
+                        style="display: none; position: absolute; top: 100%; left: 0; width: 100%; background: white; border-radius: 8px; z-index: 1000; max-height: 350px; overflow-y: auto;">
+                        <!-- Các kết quả tìm kiếm sẽ được chèn tự động vào đây bằng JS -->
+                    </div>
                 </form>
 
                 <ul class="navbar-nav ms-auto align-items-center">
+
                     <li class="nav-item me-3">
-                        <a class="nav-link" href="../cart.html">Giỏ hàng</a>
+                        <a class="nav-link" href="../cart.html">
+                            Giỏ hàng
+                        </a>
                     </li>
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Tài
-                            khoản</a>
-                        <ul class="dropdown-menu dropdown-menu-end">
-                            <li><a class="dropdown-item" href="../login.html">Đăng nhập</a></li>
-                            <li><a class="dropdown-item" href="../sign-up.html">Đăng ký</a></li>
+
+                    <!-- MỤC TÀI KHOẢN ĐÃ THÊM ID ĐỂ JS QUẢN LÝ -->
+                    <li class="nav-item dropdown" id="account-dropdown-container">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            Tài khoản
+                        </a>
+
+                        <ul class="dropdown-menu dropdown-menu-end" id="account-menu">
+                            <!-- Nội dung này sẽ tự động thay đổi bằng Javascript tùy theo trạng thái đăng nhập -->
+                            <li>
+                                <a class="dropdown-item" href="../login.html">
+                                    Đăng nhập
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="../sign-up.html">
+                                    Đăng ký
+                                </a>
+                            </li>
                         </ul>
                     </li>
+
                 </ul>
+
             </div>
+
         </div>
     </nav>
+
+
+
+
 
     <!-- TOÀN BỘ NỘI DUNG CHI TIẾT SẢN PHẨM -->
     <div class="product-detail-container">
@@ -323,6 +358,17 @@
 
     </div>
 
+
+
+
+    <script type="module" src="../js/search.js"></script>
+    <script type="module" src="../js/nav.js"></script>
+    <script src="../js/cart.js"></script>
+    <script type = "module"  src="../js/product-detail.js"></script>
+</body>
+
+
+
     <!-- FOOTER -->
     <footer class="footer-home">
         <div class="footer-container">
@@ -358,11 +404,5 @@
         <hr>
         <p class="copyright">© 2026 iZone Store. All Rights Reserved.</p>
     </footer>
-
-
-    
-    <script src="../js/cart.js"></script>
-    <script src="../js/product-detail.js"></script>
-</body>
 
 </html>

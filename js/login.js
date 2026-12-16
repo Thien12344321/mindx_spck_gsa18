@@ -1,37 +1,89 @@
+import {
+    signInWithEmailAndPassword,
+    GoogleAuthProvider,
+    signInWithPopup
+} from "https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js";
+import { auth, layThongTinVaRole } from "./auth-role.js";
+
+
+
+
+async function chuyenHuongTheoRole(user) {
+    const info = await layThongTinVaRole(user);
+    const role = info && info.role ? info.role : "user";
+
+    // Lưu tạm để trang sau mở lên in ra xem cho dễ debug
+    sessionStorage.setItem("debugLastRole", JSON.stringify({
+        uid: user.uid,
+        email: user.email,
+        role
+    }));
+
+    const redirectUrl = sessionStorage.getItem("redirectAfterLogin");
+    sessionStorage.removeItem("redirectAfterLogin");
+
+    if (role === "admin") {
+        window.location.href = "../admin.html";
+        return;
+    }
+
+    if (redirectUrl) {
+        window.location.href = redirectUrl;
+        return;
+    }
+
+    window.location.href = "../index.html";
+}
+// --- XỬ LÝ ĐĂNG NHẬP BẰNG EMAIL & MẬT KHẨU ---
 const loginForm = document.getElementById("login-form");
 
-loginForm.addEventListener("submit", function (event) {
+if (!loginForm) {
+    console.error("LỖI: Không tìm thấy thẻ form có id là 'login-form'!");
+} else {
+    loginForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
 
-    event.preventDefault();
+        const emailInput = document.getElementById("log-email");
+        const passwordInput = document.getElementById("log-password");
 
-    let email = document.getElementById("log-email").value.trim();
-    let password = document.getElementById("log-password").value;
+        if (!emailInput || !passwordInput) {
+            alert("Lỗi code: Không tìm thấy ô nhập email hoặc mật khẩu!");
+            return;
+        }
 
-    let users = JSON.parse(localStorage.getItem("users")) || [];
+        const email = emailInput.value.trim();
+        const password = passwordInput.value;
 
-    // Tìm user ngắn gọn bằng .find()
-    let user = users.find(u => u.email === email);
+        try {
+            const userCredential = await signInWithEmailAndPassword(auth, email, password);
+            alert("Đăng nhập thành công!");
+            await chuyenHuongTheoRole(userCredential.user);
+        } catch (error) {
+            console.error("Lỗi đăng nhập từ Firebase:", error);
+            alert("Đăng nhập thất bại. Vui lòng kiểm tra lại email hoặc mật khẩu!");
+        }
+    });
+}
 
-    // Email chưa tồn tại
-    if (!user) {
-        alert("Email chưa được đăng ký.");
-        return;
-    }
+// --- XỬ LÝ ĐĂNG NHẬP BẰNG GOOGLE ---
+const googleButton = document.getElementById("btn-google");
 
-    // Sai mật khẩu
-    if (user.password !== password) {
-        alert("Sai mật khẩu.");
-        return;
-    }
+if (googleButton) {
+    googleButton.addEventListener("click", async function (event) {
+        event.preventDefault();
 
-    // Đăng nhập thành công
-    localStorage.setItem("currentUser", JSON.stringify(user));
-    alert("Đăng nhập thành công!");
-
-    // Sửa đường dẫn ở đây:
-    // 1. Nếu login.html và index.html CÙNG thư mục gốc:
-    window.location.href = "index.html"; // hoặc "./index.html"
-
-    // 2. NẾU file login.html nằm trong thư mục con (ví dụ: pages/login.html):
-    // Giữ nguyên: window.location.href = "../index.html";
-});
+        const provider = new GoogleAuthProvider();
+        try {
+            const result = await signInWithPopup(auth, provider);
+            alert("Đăng nhập thành công, chào mừng: " + result.user.email);
+            await chuyenHuongTheoRole(result.user);
+        } catch (error) {
+            console.error("Lỗi đăng nhập Google:", error);
+            if (error.code === "auth/popup-closed-by-user") {
+                alert("Bạn đã đóng cửa sổ đăng nhập Google trước khi hoàn tất.");
+            } else {
+                alert("Đăng nhập Google thất bại: " + error.message);
+            }
+        }
+    });
+}

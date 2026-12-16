@@ -1,288 +1,282 @@
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    letter-spacing: -0.01em; 
-}
-
+/* ==========================================================================
+   APPLE MINIMALIST AUTH LAYOUT (DÙNG CHUNG CHO LOGIN & SIGN-UP)
+   ========================================================================== */
 *, *::before, *::after {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
 
-a {
-    transition: 0.2s;
+body, html {
+    height: 100vh;
+    width: 100vw;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    overflow: hidden;
+    background-image: url('../img/ip15-4.webp');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Lớp phủ mờ (blur) và làm tối nền đằng sau */
+body::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    z-index: 1;
 }
 
 .container {
-    display: flex;
-    width: 100vw;
-    height: 100vh;
-    background: linear-gradient(135deg, #f7f8fc, #ececec);
-    overflow: hidden;
-}
-
-/* ------------ Bên trái (Ảnh tràn viền) --------------- */
-.left-side {
-    width: 60%;
-    height: 100%;
-    background-image: url('https://cdn-media.sforum.vn/storage/app/media/doanphuong/anh-iphone-17/anh-iphone-17-th.jpg');
-    background-size: 75%;       
-    background-position: center; 
-    background-repeat: no-repeat;
-    background-color: #F5F5F7;
     position: relative;
-    overflow: hidden;
+    z-index: 2;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    max-width: 100% !important;
+    padding: 16px !important;
+    margin: 0 !important;
 }
 
-.left-side::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: rgba(255, 255, 255, 0.12);
-}
-
-/* --------------------------------------------------------- Bên phải --------------------------------------------------------- */
-img {
-    max-width: 100%; 
-    height: auto;     
-    display: block;
+.left-side {
+    display: none !important;
 }
 
 .right-side {
-    width: 40%;
-    height: 100%;
-    background-color: #ffffff;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px 30px; /* Giảm padding tổng để tiết kiệm chiều cao */
-    overflow-y: auto;   /* Phòng trường hợp màn hình quá nhỏ vẫn cuộn mượt */
+    flex: unset !important;
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: transparent !important;
+    padding: 0 !important;
 }
 
+/* KHUNG THẺ CHÍNH */
 .login-box {
     width: 100%;
-    max-width: 360px; /* Thu gọn chiều rộng một chút cho cân đối */
+    max-width: 480px;
+    max-height: 92vh;
+    background: rgba(255, 255, 255, 0.96);
+    padding: 20px 26px;
+    border-radius: 22px;
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    text-align: left;
+    overflow-y: auto;
 }
 
 .logo {
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    background: #1d1d1f;
-    color: white;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin: 0 auto 10px auto;
-    font-size: 22px;
+    font-size: 2rem;
+    font-weight: 800;
+    color: #1d1d1f;
+    margin-bottom: 8px;
+    text-align: center;
 }
 
 .login-title {
-    text-align: center;
-    color: #1D1D1F; 
-    margin-bottom: 4px;
-    font-size: 24px; /* Thu nhỏ từ 32px */
-    font-weight: 600;
+    font-size: 1.45rem;
+    font-weight: 800;
     letter-spacing: -0.02em;
+    color: #1d1d1f;
+    margin-bottom: 2px;
+    text-align: center;
 }
 
 .login-subtitle {
+    font-size: 0.85rem;
+    color: #6e6e73;
+    margin-bottom: 16px;
     text-align: center;
-    color: #777;
-    margin-top: 0;
-    margin-bottom: 18px;
-    font-size: 13px;
 }
 
-/* Khung ô nhập dữ liệu */
+/* Ô NHẬP LIỆU */
 .input-group {
-    margin-bottom: 12px; /* Tối ưu từ 18px */
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 11px;
 }
 
 .input-group label {
-    display: block;
-    font-size: 12px;
-    color: #1D1D1F; 
-    margin-bottom: 15px;
-    font-weight: 500;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #1d1d1f;
 }
 
 .input-group input {
     width: 100%;
-    padding: 10px 14px; /* Tối ưu từ 14px 16px */
-    border: 1px solid #D2D2D7; 
-    border-radius: 10px;      
-    font-size: 14px;
-    color: #1D1D1F;
-    background-color: #FFFFFF;
+    padding: 9px 14px;
+    border: 1.5px solid #d2d2d7;
+    border-radius: 11px;
+    font-size: 0.88rem;
+    color: #1d1d1f;
+    background-color: #fafafc;
     outline: none;
-    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-/* Input Hover & Focus */
-.input-group input:hover {
-    border-color: #86868B;
-    transform: translateY(-1px);
+    transition: all 0.2s ease;
 }
 
 .input-group input:focus {
-    border-color: #0071E3; 
-    box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.15); 
+    border-color: #0066CC;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.12);
 }
 
-/* Quên mật khẩu */
+/* HÀNG 2 CỘT CHO FORM ĐĂNG KÝ */
+.form-row-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.form-row-2col .input-group {
+    min-width: 0;
+    margin-bottom: 11px;
+}
+
 .forgot-pass {
     text-align: right;
-    margin-bottom: 16px;
+    margin-top: -4px;
+    margin-bottom: 14px;
 }
 
 .forgot-pass a {
-    color: #050505;
-    font-size: 12px;
-    text-decoration: none;
-    transition: text-decoration 0.2s;
-}
-
-.forgot-pass a:hover {
-    text-decoration: underline; 
-}
-
-/* Nút Submit */
-.btn-submit {
-    width: 100%;
-    padding: 11px; /* Tối ưu từ 14px */
-    background-color: #1D1D1F; 
-    color: #FFFFFF;
-    border: none;
-    border-radius: 10px;      
-    font-size: 14px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.btn-submit:hover {
-    background: #000;
-    transform: translateY(-2px);
-    box-shadow: 0 8px 18px rgba(0,0,0,.15);
-}
-
-.btn-submit:active {
-    transform: scale(0.99); 
-}
-
-/* ------------------------------------------ Đường gạch ngang "Hoặc" ------------------------------------ */
-.ngan-cach {
-    text-align: center;
-    position: relative;
-    margin: 18px 0; /* Tối ưu từ 28px */
-}
-
-.ngan-cach::before {
-    content: "";
-    position: absolute;
-    top: 50%;
-    left: 0;
-    width: 100%;
-    height: 1px;
-    background-color: #D2D2D7; 
-    z-index: 1;
-}
-
-.ngan-cach span {
-    background-color: #FFFFFF;
-    padding: 0 12px;
-    color: #6E6E73; 
-    font-size: 12px;
-    position: relative;
-    z-index: 2;
-}
-
-/* Nút Login MXH */
-.social-login {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 18px; /* Tối ưu từ 35px */
-}
-
-.social-login button {
-    flex: 1;
-    padding: 9px;
-    border: 1px solid #D2D2D7;
-    border-radius: 10px;
-    background-color: #FFFFFF;
-    font-size: 13px;
-    color: #1D1D1F;
-    font-weight: 500;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 8px;
-    cursor: pointer;
-    transition: all 0.2s;
-}
-
-.social-login button:hover {
-    background-color: #F5F5F7; 
-    border-color: #86868B;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0,0,0,.06);
-}
-
-.social-login button img {
-    width: 16px;
-    height: 16px;
-    object-fit: contain;
-}
-
-/*------------------------------------ Chuyển trang + Footer ---------------------------- */
-.switch-page {
-    text-align: center;
-    font-size: 13px;
-    color: #6E6E73; 
-    margin-bottom: 16px; /* Tối ưu từ 40px */
-}
-
-.switch-page a {
-    color: #000000; 
+    font-size: 0.8rem;
+    color: #0066CC;
     text-decoration: none;
     font-weight: 600;
 }
 
+.forgot-pass a:hover {
+    text-decoration: underline;
+}
+
+/* NÚT SUBMIT */
+.btn-submit {
+    width: 100%;
+    margin-top: 2px;
+    background: linear-gradient(135deg, #1D1D1F 0%, #3A3A3C 100%);
+    color: #ffffff;
+    border: none;
+    padding: 11px 16px;
+    border-radius: 50px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(29, 29, 31, 0.18);
+    transition: all 0.25s ease;
+}
+
+.btn-submit:hover {
+    background: linear-gradient(135deg, #0066CC 0%, #004499 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 22px rgba(0, 102, 204, 0.3);
+}
+
+/* ĐƯỜNG KẺ HOẶC */
+.ngan-cach {
+    border-bottom: 1px solid #e5e5e7;
+    position: relative;
+    text-align: center;
+    margin: 14px 0 18px;
+}
+
+.ngan-cach span {
+    background: rgba(255, 255, 255, 0.96);
+    padding: 0 10px;
+    position: relative;
+    top: 8px;
+    font-size: 0.78rem;
+    color: #86868b;
+    font-weight: 500;
+}
+
+/* ĐĂNG NHẬP MẠNG XÃ HỘI */
+.social-login {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.btn-google, .btn-zalo {
+    flex: 1;
+    background: #fafafc;
+    border: 1.5px solid #d2d2d7;
+    padding: 8px 10px;
+    border-radius: 11px;
+    font-weight: 600;
+    font-size: 0.83rem;
+    color: #1d1d1f;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-google img, .btn-zalo img {
+    width: 17px;
+    height: 17px;
+    object-fit: contain;
+}
+
+.btn-google:hover, .btn-zalo:hover {
+    background: #f0f0f2;
+    border-color: #86868b;
+}
+
+/* ĐIỀU HƯỚNG DƯỚI & FOOTER */
+.switch-page {
+    text-align: center;
+    font-size: 0.84rem;
+    color: #6e6e73;
+    margin-bottom: 12px;
+}
+
+.switch-page a {
+    color: #1d1d1f;
+    font-weight: 700;
+    text-decoration: none;
+}
+
 .switch-page a:hover {
+    color: #0066CC;
     text-decoration: underline;
 }
 
 .form-footer {
     text-align: center;
-    font-size: 11px;
-    color: #6E6E73;
+    font-size: 0.76rem;
+    color: #86868b;
+    border-top: 1px solid #f0f0f2;
+    padding-top: 10px;
 }
 
 .form-footer a {
-    color: #6E6E73;
-    text-decoration: underline; 
+    color: #0066CC;
+    text-decoration: none;
+    font-weight: 600;
 }
 
 .form-footer a:hover {
-    color: #1D1D1F; 
+    text-decoration: underline;
 }
 
-/* Responsive Điện thoại */
-@media (max-width: 850px) {
-    .container {
-        flex-direction: column;
-        height: auto;
+@media (max-width: 600px) {
+    .login-box {
+        padding: 18px 20px;
     }
-    .left-side {
-        display: none; 
-    }
-    .right-side {
-        width: 100%;
-        height: 100vh;
-        padding: 24px 16px;
+
+    .form-row-2col {
+        grid-template-columns: 1fr;
+        gap: 0;
     }
 }

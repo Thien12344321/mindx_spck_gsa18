@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang cá nhân - iZone</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS đồng bộ -->
+    <link rel="stylesheet" href="./css/profile.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR HIỆN ĐẠI -->
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm fixed-top">
+        <div class="container">
+
+            <a class="navbar-brand fw-bold" href="index.html">
+                 iZone
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <!-- tim kiem -->
+                <form class="d-flex mx-auto position-relative" style="width: 400px;" id="search-form">
+                    <input class="form-control" type="search" id="search-input" placeholder="Tìm kiếm iPhone..."
+                        autocomplete="off">
+
+                    <!-- KHUNG HIỂN THỊ KẾT QUẢ TÌM KIẾM XỔ XUỐNG -->
+                    <div id="search-dropdown" class="search-dropdown-menu shadow"
+                        style="display: none; position: absolute; top: 100%; left: 0; width: 100%; background: white; border-radius: 8px; z-index: 1000; max-height: 350px; overflow-y: auto;">
+                        <!-- Các kết quả tìm kiếm sẽ được chèn tự động vào đây bằng JS -->
+                    </div>
+                </form>
+
+                <ul class="navbar-nav ms-auto align-items-center">
+
+                    <li class="nav-item me-3">
+                        <a class="nav-link" href="cart.html">
+                            Giỏ hàng
+                        </a>
+                    </li>
+
+                    <!-- MỤC TÀI KHOẢN ĐÃ THÊM ID ĐỂ JS QUẢN LÝ -->
+                    <li class="nav-item dropdown" id="account-dropdown-container">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            Tài khoản
+                        </a>
+
+                        <ul class="dropdown-menu dropdown-menu-end" id="account-menu">
+                            <!-- Nội dung này sẽ tự động thay đổi bằng Javascript tùy theo trạng thái đăng nhập -->
+                            <li>
+                                <a class="dropdown-item" href="login.html">
+                                    Đăng nhập
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="sign-up.html">
+                                    Đăng ký
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+    </nav>
+
+
+    <!-- HEADER BANNER MÀU NỀN PHÍA TRÊN -->
+    <div class="profile-hero-banner"></div>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="profile-main-container">
+
+        <!-- KHỐI THÔNG TIN CÁ NHÂN (CARD TRẮNG NẰM ĐÈ LÊN BANNER) -->
+        <div class="profile-card-box">
+            <!-- Cột trái: Ảnh đại diện -->
+            <div class="profile-avatar-col">
+                <div class="avatar-wrapper">
+                    <img src="./img/anh-iphone-17-th.jpg" alt="Avatar" id="user-avatar">
+                </div>
+            </div>
+
+            <!-- Thông tin chi tiết -->
+            <div class="profile-info-col">
+                <h1 class="profile-name" id="user-name">Nguyễn Gia Thiện</h1>
+
+                <div class="profile-meta-list">
+                    <div class="meta-item">
+                        <span class="meta-icon">📞</span>
+                        <span>Điện thoại: 0349 991 878</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-icon">✉️</span>
+                        <span>Email: ipstore@gmail.com</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-icon">🔒</span>
+                        <span>Mật khẩu: <strong id="user-password-display">••••••••</strong></span>
+                        <span class="badge bg-light text-secondary border ms-1 fw-normal">Đã bảo vệ</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-icon">📍</span>
+                        <span>Địa chỉ: Hà Nội, Việt Nam</span>
+                    </div>
+                </div>
+
+                <div class="profile-actions mt-4 d-flex flex-wrap gap-2">
+                    <button type="button" class="btn-edit-profile">Chỉnh sửa thông tin</button>
+                    <button type="button" id="btn-change-avatar" class="btn btn-outline-dark rounded-pill px-3">
+                        Đổi ảnh đại diện
+                    </button>
+                    <input type="file" id="input-avatar-file" accept="image/*" style="display: none;">
+                </div>
+            </div>
+        </div>
+
+        <!-- KHU VỰC DƯỚI: LỊCH SỬ MUA HÀNG -->
+        <div class="section-bills-area mt-5">
+            <div class="section-header-flex mb-4">
+                <h2 class="section-title">📦 Lịch sử đơn hàng của bạn</h2>
+                <span class="text-muted fs-6">Hiển thị các hóa đơn đã mua</span>
+            </div>
+
+            <div class="bills-grid-container" id="bills-container">
+                <div class="bill-empty-card text-center py-5 bg-white rounded-4 shadow-sm">
+                    <p class="text-muted mb-2">Chưa có hóa đơn nào được ghi nhận.</p>
+                    <a href="index.html" class="btn btn-sm btn-dark rounded-pill px-4">Mua sắm ngay</a>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+
+    <footer class="footer-home">
+
+        <div class="footer-container">
+
+            <div class="footer-column">
+                <h3>iZone Store</h3>
+                <p>Chuyên cung cấp các dòng iPhone chính hãng với mức giá tốt và bảo hành uy tín.</p>
+            </div>
+
+            <div class="footer-column">
+                <h3>Sản phẩm</h3>
+                <a href="index.html">iPhone 17 Series</a>
+                <a href="home-16.html">iPhone 16 Series</a>
+                <a href="home-15.html">iPhone 15 Series</a>
+                <a href="home-14.html">iPhone 14 Series</a>
+                <a href="home-13.html">iPhone 13 Series</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Hỗ trợ</h3>
+                <a href="#">Liên hệ</a>
+                <a href="#">Chính sách bảo hành</a>
+                <a href="#">Điều khoản</a>
+                <a href="#">Câu hỏi thường gặp</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Thông tin</h3>
+                <p>📍 Hà Nội, Việt Nam</p>
+                <p>📞 0349 991 878</p>
+                <p>✉ ipstore@gmail.com</p>
+            </div>
+
+        </div>
+
+        <hr>
+
+        <p class="copyright">
+            © 2026 iZone Store. All Rights Reserved.
+        </p>
+
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="./js/nav.js"></script>
+    <script type="module" src="./js/search.js"></script>
+    <script type="module" src="./js/scroll-top.js"></script>
+    <script type="module" src="./js/profile.js"></script>
+</body>
+
+</html>

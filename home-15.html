@@ -4,16 +4,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Trang chủ</title>
+    <title>iPhone 15 Series - iZone</title>
     <link rel="stylesheet" href="./css/home.css">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
 </head>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
 
 <body>
 
     <!-- ==========================================================================================
-     
+
                                         NAVBAR
 
         ==================================================================================================-->
@@ -29,9 +29,16 @@
             </button>
 
             <div class="collapse navbar-collapse" id="navbarContent">
+                <!-- tim kiem -->
+                <form class="d-flex mx-auto position-relative" style="width: 400px;" id="search-form">
+                    <input class="form-control" type="search" id="search-input" placeholder="Tìm kiếm iPhone..."
+                        autocomplete="off">
 
-                <form class="d-flex mx-auto" style="width: 400px;">
-                    <input class="form-control" type="search" placeholder="Tìm kiếm iPhone...">
+                    <!-- KHUNG HIỂN THỊ KẾT QUẢ TÌM KIẾM XỔ XUỐNG -->
+                    <div id="search-dropdown" class="search-dropdown-menu shadow"
+                        style="display: none; position: absolute; top: 100%; left: 0; width: 100%; background: white; border-radius: 8px; z-index: 1000; max-height: 350px; overflow-y: auto;">
+                        <!-- Các kết quả tìm kiếm sẽ được chèn tự động vào đây bằng JS -->
+                    </div>
                 </form>
 
                 <ul class="navbar-nav ms-auto align-items-center">
@@ -42,25 +49,25 @@
                         </a>
                     </li>
 
-                    <li class="nav-item dropdown">
+                    <!-- MỤC TÀI KHOẢN ĐÃ THÊM ID ĐỂ JS QUẢN LÝ -->
+                    <li class="nav-item dropdown" id="account-dropdown-container">
                         <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
                             Tài khoản
                         </a>
 
-                        <ul class="dropdown-menu dropdown-menu-end">
+                        <ul class="dropdown-menu dropdown-menu-end" id="account-menu">
+                            <!-- Nội dung này sẽ tự động thay đổi bằng Javascript tùy theo trạng thái đăng nhập -->
                             <li>
                                 <a class="dropdown-item" href="login.html">
                                     Đăng nhập
                                 </a>
                             </li>
-
                             <li>
                                 <a class="dropdown-item" href="sign-up.html">
                                     Đăng ký
                                 </a>
                             </li>
                         </ul>
-
                     </li>
 
                 </ul>
@@ -70,95 +77,15 @@
         </div>
     </nav>
 
+
     <!-- ======================================================================================================
                                           BANNER
         ========================================================================================================== -->
 
-    <div id="carouselExampleCaptions" class="carousel slide" data-bs-ride="carousel">
-        <div class="carousel-indicators">
-            <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0"
-                class="active"></button>
-            <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1"></button>
-            <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2"></button>
-            <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="3"></button>
-        </div>
-
-        <div class="carousel-inner">
-            <div class="carousel-item active">
-                <div class="banner-split-17">
-                    <div class="banner-text">
-                        <h2>iPhone 17</h2>
-                        <p>Rực rỡ sắc màu. Đột phá cấu hình</p>
-                    </div>
-                    <div class="banner-img-17">
-                        <img src="./img/anh-iphone-17-th.jpg" alt="" />
-                    </div>
-                </div>
-            </div>
-
-            <div class="carousel-item">
-                <div class="banner-split-17e">
-                    <div class="banner-text">
-                        <h2>iPhone 17e</h2>
-                        <p>Giá vừa tầm. Trải nghiệm xứng tầm</p>
-                    </div>
-                    <div class="banner-img-17e">
-                        <img src="./img/iphone-17e-thong-so.jpg" alt="" />
-                    </div>
-                </div>
-            </div>
-
-            <div class="carousel-item">
-                <div class="banner-split-air">
-                    <div class="banner-text">
-                        <h2>iPhone Air</h2>
-                        <p>Mỏng như không khí. Mạnh mẽ không tưởng</p>
-                    </div>
-                    <div class="banner-img-air">
-                        <img src="./img/s-l1600 (2).webp" alt="" />
-                    </div>
-                </div>
-            </div>
-
-            <div class="carousel-item">
-                <div class="banner-split-17prmx">
-                    <div class="banner-text">
-                        <h2>iPhone 17 Pro Max</h2>
-                        <p>Titan sa mạc. Đỉnh cao công nghệ</p>
-                    </div>
-                    <div class="banner-img-17prmx">
-                        <img src="./img/anh-iphone-17-51.jpg" alt="" />
-                    </div>
-                </div>
-            </div>
-        </div>
-
-
-        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions"
-            data-bs-slide="prev">
-            <span class="carousel-control-prev-icon"></span>
-        </button>
-
-        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions"
-            data-bs-slide="next">
-            <span class="carousel-control-next-icon"></span>
-        </button>
-    </div>
-
-
-
-
-
-
-
-
-
-
-
 
 
     <!-- ================================================================================================================
-   
+
                                                      NỘI DUNG CHÍNH
         ====================================================================================================================-->
 
@@ -168,8 +95,8 @@
     </div>
 
     <div class="product-filter-section">
-        <div class="section-title-box1">
-            <h4>iPhone</h4>
+        <div class="section-title-box1 mb-3">
+            <h4 class="fw-bold fs-5" id="current-series-title">iPhone 15 Series</h4>
         </div>
         <div class="filter-buttons">
             <a href="index.html" class="btn-filter">iPhone 17 Series</a>
@@ -181,130 +108,135 @@
     </div>
 
 
-
-
-
     <div class="filter-criteria-container">
-        <h3 class="filter-criteria-title">Chọn theo tiêu chí</h3>
+        <div class="filter-criteria-header">
+            <h3 class="filter-criteria-title">Chọn theo tiêu chí</h3>
+            <button type="button" class="btn-filter-reset-inline" id="btn-inline-reset">
+                ↺ Xóa bộ lọc
+            </button>
+        </div>
 
         <div class="filter-criteria-wrapper">
-            <button type="button" class="btn-criterion-outline-red">
+            <button type="button" class="btn-criterion-outline-red" data-criterion="reset">
                 <span class="criterion-icon">▼</span> Bộ lọc
             </button>
 
-            <button type="button" class="btn-criterion-gray">
+            <button type="button" class="btn-criterion-gray" data-criterion="ready" data-value="true">
                 <span class="criterion-icon">🚚</span> Sẵn hàng
             </button>
 
-            <button type="button" class="btn-criterion-gray">
+            <button type="button" class="btn-criterion-gray" data-criterion="new" data-value="true">
                 <span class="criterion-icon">🛒</span> Hàng mới về
             </button>
 
+            <!-- Bộ nhớ trong (đời 13 - 17: 128GB, 256GB, 512GB, 1TB, 2TB) -->
             <div class="dropdown">
                 <button class="btn-criterion-gray dropdown-toggle" type="button" data-bs-toggle="dropdown"
                     data-bs-auto-close="outside">
                     Bộ nhớ trong <span class="criterion-arrow">⋁</span>
                 </button>
                 <div class="dropdown-menu filter-spec-menu shadow">
-                    <div class="spec-buttons-grid">
-                        <button type="button" class="btn-spec-option">512 GB</button>
-                        <button type="button" class="btn-spec-option">256 GB</button>
-                        <button type="button" class="btn-spec-option">2 TB</button>
-                        <button type="button" class="btn-spec-option">1 TB</button>
-                        <button type="button" class="btn-spec-option">128 GB</button>
-                        <button type="button" class="btn-spec-option">64 GB</button>
+                    <div class="spec-buttons-grid" data-group="storage">
+                        <button type="button" class="btn-spec-option" data-value="128 GB">128 GB</button>
+                        <button type="button" class="btn-spec-option" data-value="256 GB">256 GB</button>
+                        <button type="button" class="btn-spec-option" data-value="512 GB">512 GB</button>
+                        <button type="button" class="btn-spec-option" data-value="1 TB">1 TB</button>
+                        <button type="button" class="btn-spec-option" data-value="2 TB">2 TB</button>
                     </div>
                     <div class="filter-action-row">
                         <button type="button" class="btn-action-close" data-bs-toggle="dropdown">Đóng</button>
-                        <a href="link ở đây" class="btn-action-submit">Xem kết quả</a>
+                        <button type="button" class="btn-action-submit">Xem kết quả</button>
                     </div>
                 </div>
             </div>
 
+            <!-- Dung lượng RAM (đời 13: 4GB/6GB; đời 14: 6GB; đời 15: 6GB/8GB; đời 16-17: 8GB/12GB) -->
             <div class="dropdown">
                 <button class="btn-criterion-gray dropdown-toggle" type="button" data-bs-toggle="dropdown"
                     data-bs-auto-close="outside">
                     Dung lượng RAM <span class="criterion-arrow">⋁</span>
                 </button>
                 <div class="dropdown-menu filter-spec-menu shadow">
-                    <div class="spec-buttons-grid">
-                        <button type="button" class="btn-spec-option">8 GB</button>
-                        <button type="button" class="btn-spec-option">12 GB</button>
-                        <button type="button" class="btn-spec-option">16 GB</button>
+                    <div class="spec-buttons-grid" data-group="ram">
+                        <button type="button" class="btn-spec-option" data-value="4 GB">4 GB</button>
+                        <button type="button" class="btn-spec-option" data-value="6 GB">6 GB</button>
+                        <button type="button" class="btn-spec-option" data-value="8 GB">8 GB</button>
+                        <button type="button" class="btn-spec-option" data-value="12 GB">12 GB</button>
                     </div>
                     <div class="filter-action-row">
                         <button type="button" class="btn-action-close" data-bs-toggle="dropdown">Đóng</button>
-                        <a href="link ở đây" class="btn-action-submit">Xem kết quả</a>
+                        <button type="button" class="btn-action-submit">Xem kết quả</button>
                     </div>
                 </div>
             </div>
 
+            <!-- Tính năng camera -->
             <div class="dropdown">
                 <button class="btn-criterion-gray dropdown-toggle" type="button" data-bs-toggle="dropdown"
                     data-bs-auto-close="outside">
                     Tính năng camera <span class="criterion-arrow">⋁</span>
                 </button>
                 <div class="dropdown-menu filter-spec-menu shadow">
-                    <div class="spec-buttons-grid">
-                        <button type="button" class="btn-spec-option">Chụp macro</button>
-                        <button type="button" class="btn-spec-option">Chụp xóa phông</button>
-                        <button type="button" class="btn-spec-option">Chụp góc rộng</button>
-                        <button type="button" class="btn-spec-option">Quay video 4K</button>
-                        <button type="button" class="btn-spec-option">Chống rung</button>
-                        <button type="button" class="btn-spec-option">Chụp Zoom xa</button>
-                        <button type="button" class="btn-spec-option">Quay video 8K</button>
-                        <button type="button" class="btn-spec-option">Camera AI</button>
-                        <button type="button" class="btn-spec-option">Chụp ảnh chuyển động</button>
-                        <button type="button" class="btn-spec-option">Chụp đêm</button>
+                    <div class="spec-buttons-grid" data-group="camera">
+                        <button type="button" class="btn-spec-option" data-value="Chụp macro">Chụp macro</button>
+                        <button type="button" class="btn-spec-option" data-value="Chụp xóa phông">Chụp xóa
+                            phông</button>
+                        <button type="button" class="btn-spec-option" data-value="Chụp góc rộng">Chụp góc rộng</button>
+                        <button type="button" class="btn-spec-option" data-value="Quay video 4K">Quay video 4K</button>
+                        <button type="button" class="btn-spec-option" data-value="Chống rung">Chống rung</button>
+                        <button type="button" class="btn-spec-option" data-value="Chụp Zoom xa">Chụp Zoom xa</button>
+                        <button type="button" class="btn-spec-option" data-value="Quay video 8K">Quay video 8K</button>
+                        <button type="button" class="btn-spec-option" data-value="Camera AI">Camera AI</button>
+                        <button type="button" class="btn-spec-option" data-value="Chụp ảnh chuyển động">Chụp ảnh chuyển
+                            động</button>
+                        <button type="button" class="btn-spec-option" data-value="Chụp đêm">Chụp đêm</button>
                     </div>
                     <div class="filter-action-row">
                         <button type="button" class="btn-action-close" data-bs-toggle="dropdown">Đóng</button>
-                        <a href="link ở đây" class="btn-action-submit">Xem kết quả</a>
+                        <button type="button" class="btn-action-submit">Xem kết quả</button>
                     </div>
                 </div>
             </div>
 
+            <!-- Kiểu màn hình (Tai thỏ ở 13/14 thường/Plus; Dynamic Island ở 14 Pro/Max, 15, 16, 17) -->
             <div class="dropdown">
                 <button class="btn-criterion-gray dropdown-toggle" type="button" data-bs-toggle="dropdown"
                     data-bs-auto-close="outside">
                     Kiểu màn hình <span class="criterion-arrow">⋁</span>
                 </button>
                 <div class="dropdown-menu filter-spec-menu shadow">
-                    <div class="spec-buttons-grid">
-                        <button type="button" class="btn-spec-option">Dynamic Island</button>
-                        <button type="button" class="btn-spec-option">Tai thỏ</button>
+                    <div class="spec-buttons-grid" data-group="screen">
+                        <button type="button" class="btn-spec-option" data-value="Dynamic Island">Dynamic
+                            Island</button>
+                        <button type="button" class="btn-spec-option" data-value="Tai thỏ">Tai thỏ</button>
                     </div>
                     <div class="filter-action-row">
                         <button type="button" class="btn-action-close" data-bs-toggle="dropdown">Đóng</button>
-                        <a href="link ở đây" class="btn-action-submit">Xem kết quả</a>
+                        <button type="button" class="btn-action-submit">Xem kết quả</button>
                     </div>
                 </div>
             </div>
 
+            <!-- Tần số quét (60Hz bản thường/Plus/e/Air; 120Hz dòng Pro/Pro Max & các đời mới hỗ trợ ProMotion) -->
             <div class="dropdown">
                 <button class="btn-criterion-gray dropdown-toggle" type="button" data-bs-toggle="dropdown"
                     data-bs-auto-close="outside">
                     Tần số quét <span class="criterion-arrow">⋁</span>
                 </button>
                 <div class="dropdown-menu filter-spec-menu shadow">
-                    <div class="spec-buttons-grid">
-                        <button type="button" class="btn-spec-option">60Hz</button>
-                        <button type="button" class="btn-spec-option">120Hz</button>
+                    <div class="spec-buttons-grid" data-group="refresh">
+                        <button type="button" class="btn-spec-option" data-value="60Hz">60Hz</button>
+                        <button type="button" class="btn-spec-option" data-value="120Hz">120Hz</button>
                     </div>
                     <div class="filter-action-row">
                         <button type="button" class="btn-action-close" data-bs-toggle="dropdown">Đóng</button>
-                        <a href="link ở đây" class="btn-action-submit">Xem kết quả</a>
+                        <button type="button" class="btn-action-submit">Xem kết quả</button>
                     </div>
                 </div>
             </div>
 
         </div>
     </div>
-
-
-
-
-
 
 
     <div class="section-title-box">
@@ -314,7 +246,7 @@
     <div class="product-grid">
 
         <!-- iPhone 15 Plus 128GB -->
-        <a href="./detail/product-detail.html?id=15plus-128" class="product-card">
+        <a href="./detail/product-detail.html?id=15plus-128" class="product-card" data-product-id="15plus-128">
             <div class="card-img">
                 <img src="./img/ip15-thg-pink.webp" alt="iPhone 15 Plus 128GB">
             </div>
@@ -350,7 +282,7 @@
         </a>
 
         <!-- iPhone 15 Pro Max 512GB -->
-        <a href="./detail/product-detail.html?id=15promax-512" class="product-card">
+        <a href="./detail/product-detail.html?id=15promax-512" class="product-card" data-product-id="15promax-512">
             <div class="card-img">
                 <img src="./img/ip15-promax-titan.webp" alt="iPhone 15 Pro Max 512GB">
             </div>
@@ -386,7 +318,7 @@
         </a>
 
         <!-- iPhone 15 256GB -->
-        <a href="./detail/product-detail.html?id=15-256" class="product-card">
+        <a href="./detail/product-detail.html?id=15-256" class="product-card" data-product-id="15-256">
             <div class="card-img">
                 <img src="./img/ip15-thg-green.webp" alt="iPhone 15 256GB">
             </div>
@@ -422,7 +354,7 @@
         </a>
 
         <!-- iPhone 15 Pro 1TB -->
-        <a href="./detail/product-detail.html?id=15pro-1tb" class="product-card">
+        <a href="./detail/product-detail.html?id=15pro-1tb" class="product-card" data-product-id="15pro-1tb">
             <div class="card-img">
                 <img src="./img/ip15-promax-titan.webp" alt="iPhone 15 Pro 1TB">
             </div>
@@ -458,7 +390,7 @@
         </a>
 
         <!-- iPhone 15 128GB -->
-        <a href="./detail/product-detail.html?id=15-128" class="product-card">
+        <a href="./detail/product-detail.html?id=15-128" class="product-card" data-product-id="15-128">
             <div class="card-img">
                 <img src="./img/ip15-thg-green.webp" alt="iPhone 15 128GB">
             </div>
@@ -494,7 +426,7 @@
         </a>
 
         <!-- iPhone 15 Plus 512GB -->
-        <a href="./detail/product-detail.html?id=15plus-512" class="product-card">
+        <a href="./detail/product-detail.html?id=15plus-512" class="product-card" data-product-id="15plus-512">
             <div class="card-img">
                 <img src="./img/ip15-thg-pink.webp" alt="iPhone 15 Plus 512GB">
             </div>
@@ -530,7 +462,7 @@
         </a>
 
         <!-- iPhone 15 Pro 256GB -->
-        <a href="./detail/product-detail.html?id=15pro-256" class="product-card">
+        <a href="./detail/product-detail.html?id=15pro-256" class="product-card" data-product-id="15pro-256">
             <div class="card-img">
                 <img src="./img/ip15-promax-titan.webp" alt="iPhone 15 Pro 256GB">
             </div>
@@ -566,7 +498,7 @@
         </a>
 
         <!-- iPhone 15 Pro Max 256GB -->
-        <a href="./detail/product-detail.html?id=15promax-256" class="product-card">
+        <a href="./detail/product-detail.html?id=15promax-256" class="product-card" data-product-id="15promax-256">
             <div class="card-img">
                 <img src="./img/ip15-promax-titan.webp" alt="iPhone 15 Pro Max 256GB">
             </div>
@@ -602,7 +534,7 @@
         </a>
 
         <!-- iPhone 15 512GB -->
-        <a href="./detail/product-detail.html?id=15-512" class="product-card">
+        <a href="./detail/product-detail.html?id=15-512" class="product-card" data-product-id="15-512">
             <div class="card-img">
                 <img src="./img/ip15-thg-green.webp" alt="iPhone 15 512GB">
             </div>
@@ -640,20 +572,9 @@
     </div>
 
 
-
-
-
-
-
-
-
-
-
     <!--========================================================================================================
                   AI + BEST SELLER + PHỤ KIỆN
                 ================================================================================================== -->
-
-
 
     <div class="middle-ad-banner">
         <div class="ad-banner-content">
@@ -663,8 +584,6 @@
             <a href="link ở đây" class="btn-ad-buy">Khám phá ngay</a>
         </div>
     </div>
-
-
 
 
     <!-- ------------------------------------------------------------------------------------------
@@ -677,9 +596,9 @@
         </div>
 
         <div id="related-products-grid" class="related-products-grid">
-            <!-- HÀNG 1 -->
             <!-- CARD 1 -->
-            <a href="./detail/product-detail.html?id=op-ip16-plus-wiwu-mcc201" class="product-card">
+            <a href="./detail/product-detail.html?id=op-ip16-plus-wiwu-mcc201" class="product-card"
+                data-product-id="op-ip16-plus-wiwu-mcc201">
                 <span class="hot-badge">Giảm 10%</span>
                 <div class="card-img">
                     <img src="./img/op-16-1.webp" alt="Ốp lưng iPhone 16 Plus Wiwu MCC-201 trong suốt">
@@ -696,9 +615,9 @@
                 </div>
             </a>
 
-
             <!-- CARD 5 -->
-            <a href="./detail/product-detail.html?id=op-ip15plus-14plus-mipow-soft-transparent" class="product-card">
+            <a href="./detail/product-detail.html?id=op-ip15plus-14plus-mipow-soft-transparent" class="product-card"
+                data-product-id="op-ip15plus-14plus-mipow-soft-transparent">
                 <div class="card-img">
                     <img src="./img/op15-1.webp" alt="Ốp lưng iPhone 15 Plus/ 14 Plus Mipow Soft Transparent">
                 </div>
@@ -709,10 +628,9 @@
                 </div>
             </a>
 
-
-            <!-- HÀNG 2 -->
             <!-- CARD 8 -->
-            <a href="./detail/product-detail.html?id=op-ip17-apple-silicone-magsafe" class="product-card">
+            <a href="./detail/product-detail.html?id=op-ip17-apple-silicone-magsafe" class="product-card"
+                data-product-id="op-ip17-apple-silicone-magsafe">
                 <div class="card-img">
                     <img src="./img/op17-1.webp" alt="Ốp lưng iPhone 17 Apple Silicone With Magsafe">
                 </div>
@@ -723,12 +641,9 @@
                 </div>
             </a>
 
-
-            <!-- HÀNG 3 -->
-
-
             <!-- CARD 13 -->
-            <a href="./detail/product-detail.html?id=op-ip-air-apple-bumper" class="product-card">
+            <a href="./detail/product-detail.html?id=op-ip-air-apple-bumper" class="product-card"
+                data-product-id="op-ip-air-apple-bumper">
                 <span class="hot-badge">Giảm 17%</span>
                 <div class="card-img">
                     <img src="./img/opair-1.webp" alt="Ốp lưng iPhone Air Apple Bumper">
@@ -744,20 +659,8 @@
                     Tiết kiệm 200.000đ
                 </div>
             </a>
-
-
         </div>
     </div>
-
-
-
-
-
-
-
-
-
-
 
 
     <!-- =====================================================================
@@ -828,68 +731,60 @@
         </div>
     </div>
 
+    <footer class="footer-home">
+
+        <div class="footer-container">
+
+            <div class="footer-column">
+                <h3>iZone Store</h3>
+
+                <p>Chuyên cung cấp các dòng iPhone chính hãng với mức giá tốt và bảo hành uy tín.</p>
+            </div>
+
+            <div class="footer-column">
+                <h3>Sản phẩm</h3>
+
+                <a href="index.html">iPhone 17 Series</a>
+                <a href="home-16.html">iPhone 16 Series</a>
+                <a href="home-15.html">iPhone 15 Series</a>
+                <a href="home-14.html">iPhone 14 Series</a>
+                <a href="home-13.html">iPhone 13 Series</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Hỗ trợ</h3>
+
+                <a href="#">Liên hệ</a>
+                <a href="#">Chính sách bảo hành</a>
+                <a href="#">Điều khoản</a>
+                <a href="#">Câu hỏi thường gặp</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Thông tin</h3>
+
+                <p>📍 Hà Nội, Việt Nam</p>
+
+                <p>📞 0349 991 878</p>
+
+                <p>✉ ipstore@gmail.com</p>
+            </div>
+
+        </div>
+
+        <hr>
+
+        <p class="copyright">
+            © 2026 iZone Store. All Rights Reserved.
+        </p>
+
+    </footer>
+
+    <script type="module" src="./js/product-visibility.js"></script>
+    <script type="module" src="./js/scroll-top.js"></script>
+    <!-- <script type="module" src="./js/product-filter.js"></script> -->
+    <script type="module" src="./js/nav.js"></script>
+    <script type="module" src="./js/search.js"></script>
 </body>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<footer class="footer-home">
-
-    <div class="footer-container">
-
-        <div class="footer-column">
-            <h3>iZone Store</h3>
-
-            <p>Chuyên cung cấp các dòng iPhone chính hãng với mức giá tốt và bảo hành uy tín.</p>
-        </div>
-
-        <div class="footer-column">
-            <h3>Sản phẩm</h3>
-
-            <a href="index.html">iPhone 17 Series</a>
-            <a href="home-16.html">iPhone 16 Series</a>
-            <a href="home-15.html">iPhone 15 Series</a>
-            <a href="home-14.html">iPhone 14 Series</a>
-            <a href="home-13.html">iPhone 13 Series</a>
-        </div>
-
-        <div class="footer-column">
-            <h3>Hỗ trợ</h3>
-
-            <a href="#">Liên hệ</a>
-            <a href="#">Chính sách bảo hành</a>
-            <a href="#">Điều khoản</a>
-            <a href="#">Câu hỏi thường gặp</a>
-        </div>
-
-        <div class="footer-column">
-            <h3>Thông tin</h3>
-
-            <p>📍 Hà Nội, Việt Nam</p>
-
-            <p>📞 0349 991 878</p>
-
-            <p>✉ ipstore@gmail.com</p>
-        </div>
-
-    </div>
-
-    <hr>
-
-    <p class="copyright">
-        © 2026 iZone Store. All Rights Reserved.
-    </p>
-
-</footer>
 
 </html>

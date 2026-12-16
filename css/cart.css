@@ -1,315 +1,537 @@
-/* ==========================================================================================
-                                NAVBAR (ĐÃ SỬA CHUẨN)
-   ========================================================================================== */
-nav {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    z-index: 9999 !important;
-    background-color: #FFFFFF !important;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
-    transition: all 0.3s ease;
+/* ==========================================================================
+   1. CẤU HÌNH CHUNG & FONT CHỮ
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg-main: #F5F5F7;
+    --text-dark: #1D1D1F;
+    --text-muted: #86868B;
+    --border-light: #D2D2D7;
+    --accent-blue: #0066CC;
+    --accent-blue-hover: #0077ED;
+    --radius-lg: 22px;
+    --radius-md: 14px;
+    --transition: all 0.32s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-.navbar .container {
-    max-width: 1200px !important; 
-    width: 100%;
-    padding-left: 20px;
-    padding-right: 20px;
-    margin-right: auto !important;
-    margin-left: auto !important;
-}
-
-.navbar form.d-flex {
-    max-width: 400px;
-    width: 100%;
-}
-
-.navbar .form-control {
-    border-radius: 8px;
-    border: 1px solid #D2D2D7;
-    background-color: #F5F5F7; 
-}
-
-.navbar .form-control:focus {
-    background-color: #FFFFFF;
-    border-color: #0071E3; 
-    box-shadow: none; 
-}
-
-
-
-
-
-
-/* BASE & NAVBAR */
-html {
-    height: 100%;
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 body {
-    margin: 0;
-    padding-top: 85px;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background-color: #ffffff;
-    color: #1e293b;
-
-    /* THÊM 3 DÒNG NÀY ĐỂ KÉO FOOTER XUỐNG ĐÁY */
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
+    background-color: var(--bg-main) !important;
+    color: var(--text-dark);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    padding-top: 45px; /* Bù chiều cao cho navbar fixed-top */
+    overflow-x: hidden;
 }
 
+/* ==========================================================================
+   2. NAVBAR (Dùng đúng class .navbar gốc của bạn)
+   ========================================================================== */
+.navbar {
+    background: rgba(255, 255, 255, 0.82) !important;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    padding: 12px 0;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.03) !important;
+}
 
-.so-luong-badge {
-    background-color: #dc2626;
-    color: #ffffff;
-    border-radius: 10px;
-    padding: 2px 7px;
-    font-size: 11px;
+.navbar-brand {
+    font-size: 1.35rem !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.02em;
+    color: var(--text-dark) !important;
+}
+
+#search-form .form-control {
+    background-color: #EFEFF2;
+    border: 1.5px solid transparent;
+    border-radius: 50px;
+    padding: 9px 20px;
+    font-size: 0.92rem;
+    transition: var(--transition);
+}
+
+#search-form .form-control:focus {
+    background-color: #FFFFFF;
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 0 4px rgba(0, 102, 204, 0.12);
+}
+
+.navbar-nav .nav-link {
     font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--text-dark) !important;
+    padding: 8px 14px !important;
+    border-radius: 10px;
+    transition: var(--transition);
 }
 
-/* LAYOUT CÍNH */
-/* LAYOUT CHÍNH */
-.gio-hang {
-    max-width: 1000px;
-    margin: 30px auto;
-    padding: 0 15px;
-    width: 100%;
+.navbar-nav .nav-link:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+    color: var(--accent-blue) !important;
+}
 
-    /* THÊM DÒNG NÀY: Giúp giỏ hàng tự giãn để đẩy footer xuống đít trang */
-    flex: 1; 
+
+/* ==========================================================================================
+                                    MAIN CONTENT GIỎ HÀNG
+   ========================================================================================== */
+.gio-hang {
+    max-width: 900px;
+    margin: 40px auto 80px auto;
+    padding: 0 20px;
 }
 
 .gio-hang h1 {
-    font-size: 22px;
-    font-weight: 700;
-    color: #0f172a;
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
     margin-bottom: 6px;
 }
 
 .mo-dau {
-    color: #64748b;
-    font-size: 14px;
-    margin-bottom: 24px;
+    color: #86868b;
+    font-size: 1rem;
+    margin-bottom: 30px;
 }
 
-/* GIỎ HÀNG TRỐNG */
+/* KHUNG GIỎ HÀNG TRỐNG */
 .khung-gio-hang-trong {
-    display: none;
-    text-align: center;
-    padding: 50px 20px;
     background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
+    border-radius: 24px;
+    padding: 60px 20px;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.03);
+    border: 1px solid rgba(0,0,0,0.04);
+    margin-bottom: 30px;
 }
 
 .khung-gio-hang-trong p {
-    font-size: 15px;
-    color: #64748b;
-    margin-bottom: 15px;
+    font-size: 1.1rem;
+    color: #86868b;
+    margin-bottom: 20px;
 }
 
-/* BẢNG SẢN PHẨM */
+/* BẢNG SẢN PHẨM TRONG GIỎ */
 .khung-san-pham {
     background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
-    overflow: hidden;
-    margin-bottom: 24px;
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.03);
+    border: 1px solid rgba(0,0,0,0.04);
+    margin-bottom: 20px;
 }
 
 .tieu-de {
-    display: flex;
-    align-items: center;
-    background: #f8fafc;
-    padding: 12px 20px;
-    border-bottom: 1px solid #e2e8f0;
-    font-weight: 600;
-    font-size: 13px;
-    color: #475569;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr 40px;
+    gap: 15px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e5e5e7;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    color: #86868b;
+    letter-spacing: 0.05em;
 }
 
+/* TỪNG DÒNG SẢN PHẨM (.san-pham do template render ra) */
 .san-pham {
-    display: flex;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr 40px;
+    gap: 15px;
     align-items: center;
-    padding: 20px;
-    border-bottom: 1px solid #f1f5f9;
+    padding: 20px 0;
+    border-bottom: 1px solid #f0f0f2;
 }
 
 .san-pham:last-child {
     border-bottom: none;
 }
 
-.cot-sp { width: 44%; display: flex; align-items: center; gap: 16px; }
-.cot-sl { width: 18%; display: flex; justify-content: center; align-items: center; gap: 6px; }
-.cot-gia, .cot-tong { width: 15%; text-align: center; font-size: 15px; font-weight: 700; color: #dc2626; }
-.cot-xoa { width: 8%; text-align: center; }
+.cot-sp {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
 
 .anh-sp {
-    width: 80px;
-    height: 80px;
+    width: 75px;
+    height: 75px;
     object-fit: contain;
-    border-radius: 8px;
-    background: #f8fafc;
+    background: #f5f5f7;
+    border-radius: 12px;
     padding: 4px;
+    border: 1px solid rgba(0,0,0,0.04);
 }
 
-.thong-tin-sp h3 { font-size: 15px; font-weight: 600; margin: 0 0 6px; color: #0f172a; }
-.thong-tin-sp p { margin: 3px 0; color: #64748b; font-size: 13px; }
-.con-hang { color: #16a34a; font-weight: 500; }
-
-.cot-sl button {
-    width: 30px;
-    height: 30px;
-    border: 1px solid #cbd5e1;
-    background: #f8fafc;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 15px;
-    color: #334155;
+.thong-tin-sp .ten-sp {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: #1d1d1f;
+    margin-bottom: 4px;
 }
 
-.cot-sl button:hover { background: #e2e8f0; }
+.thong-tin-sp p {
+    font-size: 0.82rem;
+    color: #86868b;
+    margin-bottom: 2px;
+}
 
-.cot-sl input {
-    width: 44px;
-    height: 30px;
-    border: 1px solid #cbd5e1;
-    border-radius: 6px;
-    text-align: center;
-    font-size: 13px;
+.con-hang {
+    color: #10B981 !important;
     font-weight: 600;
 }
 
-.btn-xoa {
-    background: #fef2f2;
-    border: 1px solid #fecaca;
-    color: #dc2626;
+/* CỘT SỐ LƯỢNG */
+.cot-sl {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: #f5f5f7;
+    border-radius: 10px;
+    padding: 4px;
+    width: fit-content;
+}
+
+.btn-giam, .btn-tang {
+    background: #ffffff;
+    border: 1px solid #d2d2d7;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.btn-giam:hover, .btn-tang:hover {
+    background: #1d1d1f;
+    color: #ffffff;
+    border-color: #1d1d1f;
+}
+
+.o-so-luong {
+    width: 34px;
+    text-align: center;
+    border: none;
+    background: transparent;
+    font-weight: 700;
+    font-size: 0.9rem;
+    outline: none;
+}
+
+/* CỘT GIÁ & THÀNH TIỀN */
+.cot-gia, .cot-tong {
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.cot-tong {
+    color: #E11D48;
+}
+
+/* NÚT XÓA TỪNG SẢN PHẨM */
+.cot-xoa .btn-xoa {
+    background: transparent;
+    border: none;
+    color: #86868b;
+    font-size: 1rem;
+    cursor: pointer;
     width: 32px;
     height: 32px;
     border-radius: 50%;
-    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
 }
 
-.btn-xoa:hover { background: #dc2626; color: #ffffff; }
+.cot-xoa .btn-xoa:hover {
+    background: #fee2e2;
+    color: #dc2626;
+}
 
-/* CỤM NÚT & TỔNG TIỀN */
+/* CỤM NÚT THAO TÁC (TIẾP TỤC MUA & XÓA TẤT CẢ) */
 .khung-nut {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 28px;
+    margin: 20px 0 30px 0;
 }
 
-.nut-trai, .nut-xoa-het {
-    border: none;
-    padding: 9px 18px;
-    font-size: 13px;
-    font-weight: 500;
-    border-radius: 8px;
-    cursor: pointer;
+.nut-trai {
+    font-weight: 600;
+    color: #0066CC;
     text-decoration: none;
-    display: inline-block;
+    font-size: 0.95rem;
+    transition: color 0.2s ease;
 }
 
-.nut-trai { background-color: #f1f5f9; color: #475569; border: 1px solid #e2e8f0; }
-.nut-trai:hover { background-color: #e2e8f0; color: #1e293b; }
-.nut-xoa-het { background-color: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
-.nut-xoa-het:hover { background-color: #dc2626; color: #ffffff; }
+.nut-trai:hover {
+    color: #0077ED;
+    text-decoration: underline;
+}
 
+.nut-xoa-het {
+    background: #fff0f1;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+    padding: 8px 16px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.nut-xoa-het:hover {
+    background: #dc2626;
+    color: #ffffff;
+}
+
+/* TỔNG TIỀN ĐƠN HÀNG */
 .tong-tien {
-    width: 360px;
-    margin-left: auto;
     background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
-    padding: 20px;
-    margin-bottom: 28px;
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.03);
+    border: 1px solid rgba(0,0,0,0.04);
+    margin-bottom: 30px;
 }
 
-.tong-tien h2 { font-size: 16px; font-weight: 700; margin-bottom: 14px; color: #0f172a; border-bottom: 1px solid #f1f5f9; padding-bottom: 8px; }
-.dong-tien { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 14px; }
-.dong-tien p { margin: 0; color: #64748b; }
-.dong-tien b { color: #0f172a; }
-.tong { padding-top: 10px; border-top: 1px dashed #e2e8f0; }
-.tong b { color: #dc2626; font-size: 17px; }
-.chu-thich { margin: 8px 0 0; color: #94a3b8; font-size: 12px; font-style: italic; text-align: right; }
+.tong-tien h2 {
+    font-size: 1.2rem;
+    font-weight: 800;
+    margin-bottom: 18px;
+}
+
+.dong-tien {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+    color: #555559;
+}
+
+.dong-tien b {
+    color: #1d1d1f;
+}
+
+.dong-tien.tong {
+    border-top: 1px solid #e5e5e7;
+    padding-top: 14px;
+    margin-top: 14px;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #1d1d1f;
+}
+
+.dong-tien.tong b {
+    color: #E11D48;
+    font-size: 1.35rem;
+}
+
+.chu-thich {
+    font-size: 0.8rem;
+    color: #86868b;
+    margin-top: 10px;
+    margin-bottom: 0;
+}
 
 /* FORM ĐẶT HÀNG */
 .khung-thong-tin {
     background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
-    padding: 24px;
+    border-radius: 24px;
+    padding: 36px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.03);
+    border: 1px solid rgba(0,0,0,0.04);
 }
 
-.khung-thong-tin h2 { font-size: 18px; font-weight: 700; margin-bottom: 20px; color: #0f172a; }
-.dong-input { margin-bottom: 16px; }
-.dong-input p { margin-bottom: 6px; font-size: 13px; font-weight: 500; color: #334155; }
-.dong-input span { color: #dc2626; }
+.khung-thong-tin h2 {
+    font-size: 1.35rem;
+    font-weight: 800;
+    margin-bottom: 24px;
+    letter-spacing: -0.02em;
+}
+
+.dong-input {
+    margin-bottom: 20px;
+}
+
+.dong-input p {
+    font-size: 0.88rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #1d1d1f;
+}
+
+.dong-input p span {
+    color: #E11D48;
+}
 
 .o-nhap {
-    width: 320px;
-    padding: 8px 12px;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    font-size: 13px;
+    width: 100%;
+    padding: 12px 16px;
+    border: 1.5px solid #d2d2d7;
+    border-radius: 12px;
+    font-size: 0.92rem;
+    background-color: #fafafc;
     outline: none;
+    transition: all 0.25s ease;
 }
 
-.o-nhap:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); }
-.o-ghichu { width: 100%; max-width: 500px; height: 80px; resize: vertical; }
-.khung-radio { display: flex; flex-direction: column; gap: 10px; font-size: 13px; }
-.khung-radio label { cursor: pointer; color: #334155; }
-.khung-radio input { accent-color: #2563eb; margin-right: 8px; }
-.bat-buoc { font-size: 12px; color: #64748b; margin: 16px 0; }
+.o-nhap:focus {
+    border-color: #0066CC;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(0, 102, 204, 0.1);
+}
 
+.o-ghichu {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.khung-radio {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 8px;
+    background: #fafafc;
+    padding: 16px;
+    border-radius: 12px;
+    border: 1.5px solid #d2d2d7;
+}
+
+.khung-radio label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.bat-buoc {
+    font-size: 0.82rem;
+    color: #86868b;
+    margin-bottom: 20px;
+}
+
+/* NÚT GỬI ĐƠN HÀNG (Hiệu ứng Gradient sang trọng) */
 .gui-don {
-    background: #2563eb;
+    background: linear-gradient(135deg, #0066CC 0%, #004499 100%);
     color: #ffffff;
     border: none;
-    padding: 10px 24px;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-.gui-don:hover { background: #1d4ed8; }
-
-
-
-
-
-
-/* FOOTER */
-/* FOOTER */
-.footer-home {
-    background: #111;
-    color: white;
-    margin-top: 40px; /* Sửa từ 80px xuống 40px cho gọn */
-    padding: 50px 8% 20px;
     width: 100%;
-    box-sizing: border-box; /* Đảm bảo không bị phồng tràn màn hình */
+    padding: 16px;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0, 102, 204, 0.3);
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
 }
-.footer-container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 30px; }
-.footer-column { width: 220px; }
-.footer-column h3 { margin-bottom: 16px; }
-.footer-column p, .footer-column a { color: #ccc; line-height: 1.6; text-decoration: none; display: block; margin-bottom: 10px; }
-.footer-column a:hover { color: white; }
-.footer-home hr { margin: 30px 0 20px; border: 0; border-top: 1px solid #333; }
-.copyright { text-align: center; color: #888; font-size: 13px; }
 
+.gui-don:hover {
+    background: linear-gradient(135deg, #0077ED 0%, #0055CC 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 102, 204, 0.45);
+}
 
+/* ==========================================================================================
+                                            FOOTER
+   ========================================================================================== */
+.footer-home {
+    background: #1D1D1F;
+    color: #A1A1A6;
+    margin-top: 80px;
+    padding: 60px 8% 30px;
+}
 
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+    max-width: 1280px;
+    margin: 0 auto;
+}
 
-/* RESPONSIVE */
+.footer-column {
+    width: 220px;
+}
+
+.footer-column h3 {
+    color: #FFFFFF;
+    margin-bottom: 16px;
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.footer-column p {
+    color: #A1A1A6;
+    line-height: 26px;
+    font-size: 0.88rem;
+}
+
+.footer-column a {
+    display: block;
+    color: #A1A1A6;
+    text-decoration: none;
+    margin-bottom: 10px;
+    font-size: 0.88rem;
+    transition: all 0.2s ease;
+}
+
+.footer-column a:hover {
+    color: #FFFFFF;
+    transform: translateX(3px);
+}
+
+.footer-home hr {
+    margin: 40px auto 20px;
+    border: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    max-width: 1280px;
+}
+
+.copyright {
+    text-align: center;
+    color: #86868B;
+    font-size: 0.82rem;
+}
+
+/* ==========================================================================================
+                                RESPONSIVE (MOBILE)
+   ========================================================================================== */
 @media (max-width: 768px) {
-    .tieu-de { display: none; }
-    .san-pham { flex-direction: column; align-items: flex-start; gap: 12px; }
-    .cot-sp, .cot-sl, .cot-gia, .cot-tong, .cot-xoa { width: 100%; text-align: left; }
-    .tong-tien, .o-nhap { width: 100%; }
+    .tieu-de {
+        display: none; /* Ẩn tiêu đề cột trên mobile cho gọn */
+    }
+
+    .san-pham {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        position: relative;
+        padding-bottom: 24px;
+    }
+
+    .cot-xoa {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+    }
+
+    .cot-sl, .cot-gia, .cot-tong {
+        justify-self: flex-start;
+    }
 }
