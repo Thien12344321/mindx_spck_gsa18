@@ -9,7 +9,16 @@ import {
     updateDoc
 } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
-import { giaiMaMatKhau } from "./secret.js";
+
+let giaiMaMatKhau = (val) => String(val || "");
+try {
+    const secretMod = await import("./secret.js");
+    if (typeof secretMod.giaiMaMatKhau === "function") {
+        giaiMaMatKhau = secretMod.giaiMaMatKhau;
+    }
+} catch (err) {
+    console.warn("Không tải được ./secret.js, dùng hiển thị gốc:", err);
+}
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
@@ -19,15 +28,17 @@ let tatCaDonHang = [];
 let tatCaNguoiDung = [];
 let danhSachSanPhamAdmin = [];
 let currentAdminUid = null;
+let daGanSuKien = false;
 
-// File này nằm trong js/ nên "../" là thư mục gốc của project
+// File này nằm trong js/ nên "../" là thư mục gốc của project (chuẩn cho cả local lẫn GitHub Pages)
 const trang = (ten) => new URL("../" + ten, import.meta.url).href;
 
-// Sửa đường dẫn ảnh lưu kiểu "../img/..." hoặc "/img/..."
-const anh = (p = "") =>
-    p.startsWith("http") || p.startsWith("data:")
-        ? p
-        : trang(p.replace(/^(\.\.\/|\.\/|\/)+/, ""));
+// Sửa đường dẫn ảnh lưu kiểu "../img/...", "./img/..." hoặc "/img/..."
+const anh = (p = "") => {
+    if (!p) return trang("img/ip17-thg-purple.webp");
+    if (p.startsWith("http") || p.startsWith("data:")) return p;
+    return trang(String(p).replace(/^(\.\.\/|\.\/|\/)+/, ""));
+};
 
 function dinhDangTien(soTien) {
     if (soTien === undefined || soTien === null || soTien === "") return "Đang cập nhật";
@@ -43,6 +54,13 @@ function layDungLuong(sp = {}) {
     const text = `${sp.title || ""} ${sp.id || ""}`;
     const match = text.match(/\b(64|128|256|512)\s*GB\b|\b(1|2)\s*TB\b/i);
     return match ? match[0].replace(/\s+/g, "").toUpperCase() : "";
+}
+
+function layDongMay(sp = {}) {
+    if (sp.category || sp.series) return sp.category || sp.series;
+    const text = `${sp.title || ""} ${sp.id || ""}`;
+    const match = text.match(/iPhone\s+(1[3-7](?:\s*e)?|Air)/i);
+    return match ? `iPhone ${match[1].replace(/\s+/g, " ")} Series` : "iPhone";
 }
 
 function getTuKhoaTimKiem() {
@@ -150,6 +168,7 @@ function renderBangDonHang() {
             const orderId = selectEl.dataset.orderId;
             const trangThaiMoi = selectEl.value;
             const trangThaiCu = tatCaDonHang.find((d) => d.id === orderId)?.status || "Chờ xác nhận";
+            selectEl.disabled = true;
             try {
                 await updateDoc(doc(db, "orders", orderId), { status: trangThaiMoi });
                 const item = tatCaDonHang.find((d) => d.id === orderId);
@@ -159,6 +178,7 @@ function renderBangDonHang() {
             } catch (err) {
                 console.error("Lỗi đổi trạng thái:", err);
                 selectEl.value = trangThaiCu;
+                selectEl.disabled = false;
                 alert("Không đổi được trạng thái: " + err.message);
             }
         };
@@ -220,7 +240,7 @@ function renderBangNguoiDung() {
                 <td>${u.email || ""}</td>
                 <td>${u.phone || "—"}</td>
                 <td>
-                    <code class="user-pass-text me-2" data-real-pass="${matKhauGoc.replace(/"/g, "&quot;")}">••••••••</code>
+                    <code class="user-pass-text me-2" data-real-pass="${String(matKhauGoc).replace(/"/g, "&quot;")}">••••••••</code>
                     <button type="button" class="btn btn-sm btn-outline-secondary py-0 px-2 btn-show-user-pass">Hiện</button>
                 </td>
                 <td><span class="badge ${badgeClass}">${role.toUpperCase()}</span></td>
@@ -247,11 +267,13 @@ function renderBangNguoiDung() {
 
             if (!confirm(`Đổi quyền tài khoản này thành "${roleMoi.toUpperCase()}"?`)) return;
 
+            btn.disabled = true;
             try {
                 await updateDoc(doc(db, "users", uid), { role: roleMoi });
                 await taiDanhSachNguoiDung();
             } catch (err) {
                 console.error("Lỗi đổi quyền:", err);
+                btn.disabled = false;
                 alert("Lỗi đổi quyền: " + err.message);
             }
         };
@@ -277,7 +299,7 @@ function taoDongSanPhamAdmin(sp) {
                 <div class="fw-semibold">${tenCoDungLuong}</div>
                 <div class="small text-muted">ID: ${sp.id}</div>
             </td>
-            <td>${sp.category || sp.series || "iPhone"}</td>
+            <td>${layDongMay(sp)}</td>
             <td>${dinhDangTien(sp.price)}</td>
             <td>
                 <div class="d-flex align-items-center gap-2">
@@ -309,7 +331,7 @@ function renderDanhSachSanPhamAdmin() {
 
     const ketQua = danhSachSanPhamAdmin.filter((sp) => {
         const dungLuong = layDungLuong(sp).toLowerCase();
-        const ten = `${sp.title || sp.id || ""} ${dungLuong}`.toLowerCase();
+        const ten = `${sp.title || sp.id || ""} ${dungLuong} ${layDongMay(sp)}`.toLowerCase();
         const dangHien = sp.hienThi !== false;
 
         const khopTen = !tuKhoa || ten.includes(tuKhoa);
@@ -337,6 +359,7 @@ function renderDanhSachSanPhamAdmin() {
         switchEl.addEventListener("change", async (e) => {
             const id = e.target.dataset.id;
             const giaTriMoi = e.target.checked;
+            e.target.disabled = true;
 
             try {
                 await updateDoc(doc(db, "products", id), { hienThi: giaTriMoi });
@@ -345,8 +368,9 @@ function renderDanhSachSanPhamAdmin() {
                 renderDanhSachSanPhamAdmin();
             } catch (err) {
                 console.error("Lỗi cập nhật trạng thái hiển thị:", err);
-                alert("Không cập nhật được trạng thái hiển thị!");
+                alert("Không cập nhật được trạng thái hiển thị: " + err.message);
                 e.target.checked = !giaTriMoi;
+                e.target.disabled = false;
             }
         });
     });
@@ -364,14 +388,37 @@ async function taiDanhSachSanPhamAdmin() {
         console.error("Lỗi tải sản phẩm:", err);
         tbody.innerHTML = `
             <tr>
-                <td colspan="5" class="text-center text-danger py-4">Lỗi tải danh sách sản phẩm.</td>
+                <td colspan="5" class="text-center text-danger py-4">Lỗi tải danh sách sản phẩm: ${err.message}</td>
             </tr>
         `;
     }
 }
 
+function ganSuKienAdmin() {
+    if (daGanSuKien) return;
+    daGanSuKien = true;
+
+    document.getElementById("filter-order-status")?.addEventListener("change", renderBangDonHang);
+    document.getElementById("search-input")?.addEventListener("input", () => {
+        renderBangDonHang();
+        renderBangNguoiDung();
+    });
+    document.getElementById("search-form")?.addEventListener("submit", (e) => e.preventDefault());
+
+    document.getElementById("filter-product-search")?.addEventListener("input", renderDanhSachSanPhamAdmin);
+    document.getElementById("filter-product-series")?.addEventListener("change", renderDanhSachSanPhamAdmin);
+    document.getElementById("filter-product-visibility")?.addEventListener("change", renderDanhSachSanPhamAdmin);
+
+    document.getElementById("btn-admin-logout")?.addEventListener("click", async () => {
+        await signOut(auth);
+        window.location.href = trang("login.html");
+    });
+}
+
 // 4. Kiểm tra quyền Admin ngay khi mở trang
 onAuthStateChanged(auth, async (user) => {
+    ganSuKienAdmin();
+
     if (!user) {
         alert("Vui lòng đăng nhập bằng tài khoản Admin!");
         window.location.href = trang("login.html");
@@ -401,22 +448,4 @@ onAuthStateChanged(auth, async (user) => {
         console.error("Lỗi xác thực admin:", err);
         alert("Không kiểm tra được quyền Admin: " + err.message);
     }
-});
-
-// Lọc & tìm kiếm
-document.getElementById("filter-order-status")?.addEventListener("change", renderBangDonHang);
-document.getElementById("search-input")?.addEventListener("input", () => {
-    renderBangDonHang();
-    renderBangNguoiDung();
-});
-document.getElementById("search-form")?.addEventListener("submit", (e) => e.preventDefault());
-
-document.getElementById("filter-product-search")?.addEventListener("input", renderDanhSachSanPhamAdmin);
-document.getElementById("filter-product-series")?.addEventListener("change", renderDanhSachSanPhamAdmin);
-document.getElementById("filter-product-visibility")?.addEventListener("change", renderDanhSachSanPhamAdmin);
-
-// Đăng xuất từ trang Admin
-document.getElementById("btn-admin-logout")?.addEventListener("click", async () => {
-    await signOut(auth);
-    window.location.href = trang("login.html");
 });
