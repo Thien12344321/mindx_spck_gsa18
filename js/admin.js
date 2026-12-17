@@ -20,6 +20,15 @@ let tatCaNguoiDung = [];
 let danhSachSanPhamAdmin = [];
 let currentAdminUid = null;
 
+// File này nằm trong js/ nên "../" là thư mục gốc của project
+const trang = (ten) => new URL("../" + ten, import.meta.url).href;
+
+// Sửa đường dẫn ảnh lưu kiểu "../img/..." hoặc "/img/..."
+const anh = (p = "") =>
+    p.startsWith("http") || p.startsWith("data:")
+        ? p
+        : trang(p.replace(/^(\.\.\/|\.\/|\/)+/, ""));
+
 function dinhDangTien(soTien) {
     if (soTien === undefined || soTien === null || soTien === "") return "Đang cập nhật";
     if (typeof soTien === "string" && soTien.includes("đ")) return soTien;
@@ -262,7 +271,7 @@ function taoDongSanPhamAdmin(sp) {
     return `
         <tr>
             <td>
-                <img src="${anhDaiDien}" alt="${tenCoDungLuong}" class="admin-product-thumb">
+                <img src="${anh(anhDaiDien)}" alt="${tenCoDungLuong}" class="admin-product-thumb">
             </td>
             <td>
                 <div class="fw-semibold">${tenCoDungLuong}</div>
@@ -365,7 +374,7 @@ async function taiDanhSachSanPhamAdmin() {
 onAuthStateChanged(auth, async (user) => {
     if (!user) {
         alert("Vui lòng đăng nhập bằng tài khoản Admin!");
-        window.location.href = "../login.html";
+        window.location.href = trang("login.html");
         return;
     }
 
@@ -375,7 +384,7 @@ onAuthStateChanged(auth, async (user) => {
 
         if (data.role !== "admin") {
             alert("Tài khoản của bạn không có quyền truy cập trang Quản trị!");
-            window.location.href = "../index.html";
+            window.location.href = trang("index.html");
             return;
         }
 
@@ -409,5 +418,5 @@ document.getElementById("filter-product-visibility")?.addEventListener("change",
 // Đăng xuất từ trang Admin
 document.getElementById("btn-admin-logout")?.addEventListener("click", async () => {
     await signOut(auth);
-    window.location.href = "../login.html";
+    window.location.href = trang("login.html");
 });
