@@ -35,7 +35,7 @@ onAuthStateChanged(auth, async (user) => {
             accountMenu.innerHTML = `
                 <li><span class="dropdown-item-text fw-bold text-muted small">${user.email}</span></li>
                 <li><hr class="dropdown-divider"></li>
-                <li><a class="dropdown-item" href="../profile.html">Trang cá nhân</a></li>
+                <li><a class="dropdown-item" href="profile.html">Trang cá nhân</a></li>
                 <li><button class="dropdown-item text-danger" id="btn-logout">Đăng xuất</button></li>
             `;
         }
@@ -54,8 +54,8 @@ onAuthStateChanged(auth, async (user) => {
         setHienThiGioHang(true);
 
         accountMenu.innerHTML = `
-            <li><a class="dropdown-item" href="../login.html">Đăng nhập</a></li>
-            <li><a class="dropdown-item" href="../sign-up.html">Đăng ký</a></li>
+            <li><a class="dropdown-item" href="login.html">Đăng nhập</a></li>
+            <li><a class="dropdown-item" href="sign-up.html">Đăng ký</a></li>
         `;
     }
 });
