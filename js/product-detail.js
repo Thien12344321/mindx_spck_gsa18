@@ -2812,6 +2812,15 @@ export const databaseProducts = {
 };
 
 
+// Sửa đường dẫn ảnh/trang cho đúng, dù trang nằm ở ngoài cùng hay trong detail/
+const goc = window.location.pathname.includes('/detail/') ? '../' : '';
+
+function anh(p) {
+    if (!p) return '';
+    if (p.startsWith('http') || p.startsWith('data:')) return p;
+    return goc + p.replace(/^(\.\.\/|\.\/|\/)+/, '');
+}
+
 // =========================================================================
 // BƯỚC 1 & 2: LẤY DỮ LIỆU SẢN PHẨM TỪ URL & DOM
 // =========================================================================
@@ -2836,7 +2845,7 @@ if (titleElement)  //set tên cho tran g
 if (oldPriceElement) // set giá
     oldPriceElement.innerText = currentProduct.oldPrice;
 if (mainImgElement) //khi vào trang thì chọn cái màu đầu tiên trog cái database
-    mainImgElement.src = currentProduct.colors[0]?.img || ""
+    mainImgElement.src = anh(currentProduct.colors[0]?.img)
 
 // Cài giá mặc định từ bản dung lượng đầu tiên
 if (currentProduct.storages && currentProduct.storages.length > 0) {
@@ -2855,7 +2864,7 @@ if (thumbContainer && currentProduct.thumbnails) {
     thumbContainer.innerHTML = ''; // Clear dữ liệu cũ
     for (let i = 0; i < currentProduct.thumbnails.length; i++) {
         let imgTag = document.createElement('img');  //tạo ảnh
-        imgTag.src = currentProduct.thumbnails[i]; // gắn đg dẫn
+        imgTag.src = anh(currentProduct.thumbnails[i]); // gắn đg dẫn
         imgTag.className = 'thumb-item'; //css
         imgTag.draggable = false;
 
@@ -2995,7 +3004,7 @@ if (colorContainer && currentProduct.colors) {
             let activeColor = colorContainer.querySelector('.color-btn.active');
             if (activeColor) activeColor.classList.remove('active');
             btnColor.classList.add('active');
-            if (mainImgElement) mainImgElement.src = mauSacObj.img;
+            if (mainImgElement) mainImgElement.src = anh(mauSacObj.img);
         };
 
         colorContainer.appendChild(btnColor);
@@ -3088,7 +3097,7 @@ if (btnBuyNow) {
         if (!user) {
             alert("Vui lòng đăng nhập để thực hiện thanh toán!");
             sessionStorage.setItem("redirectAfterLogin", window.location.href);
-            window.location.href = "../login.html";
+            window.location.href = goc + "login.html";
             return;
         }
 
@@ -3104,7 +3113,7 @@ if (btnAddCart) {
         if (!user) {
             alert("Vui lòng đăng nhập để thực hiện thanh toán!");
             sessionStorage.setItem("redirectAfterLogin", window.location.href);
-            window.location.href = "../login.html";
+            window.location.href = goc + "login.html";
             return;
         }
 
