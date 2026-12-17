@@ -5,6 +5,10 @@ import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/12
 const db = getFirestore(auth.app);
 const accountMenu = document.getElementById("account-menu");
 
+// File này nằm trong js/ nên "../" là thư mục gốc của project,
+// dù trang đang mở ở ngoài cùng hay trong detail/
+const trang = (ten) => new URL("../" + ten, import.meta.url).href;
+
 async function layRoleUser(user) {
     try {
         const snap = await getDoc(doc(db, "users", user.uid));
@@ -15,7 +19,6 @@ async function layRoleUser(user) {
     }
 }
 
-
 onAuthStateChanged(auth, async (user) => {
     if (!accountMenu) return;
 
@@ -23,19 +26,17 @@ onAuthStateChanged(auth, async (user) => {
         const role = await layRoleUser(user);
 
         if (role === "admin") {
-
             accountMenu.innerHTML = `
                 <li><span class="dropdown-item-text fw-bold text-muted small">${user.email} (Admin)</span></li>
                 <li><hr class="dropdown-divider"></li>
-                <li><a class="dropdown-item fw-semibold" href="../admin.html">Trang quản trị</a></li>
+                <li><a class="dropdown-item fw-semibold" href="${trang("admin.html")}">Trang quản trị</a></li>
                 <li><button class="dropdown-item text-danger" id="btn-logout">Đăng xuất</button></li>
             `;
         } else {
-
             accountMenu.innerHTML = `
                 <li><span class="dropdown-item-text fw-bold text-muted small">${user.email}</span></li>
                 <li><hr class="dropdown-divider"></li>
-                <li><a class="dropdown-item" href="/profile.html">Trang cá nhân</a></li>
+                <li><a class="dropdown-item" href="${trang("profile.html")}">Trang cá nhân</a></li>
                 <li><button class="dropdown-item text-danger" id="btn-logout">Đăng xuất</button></li>
             `;
         }
@@ -50,12 +51,9 @@ onAuthStateChanged(auth, async (user) => {
             }
         });
     } else {
-        // Chưa đăng nhập: hiện giỏ hàng bình thường
-        setHienThiGioHang(true);
-
         accountMenu.innerHTML = `
-            <li><a class="dropdown-item" href="login.html">Đăng nhập</a></li>
-            <li><a class="dropdown-item" href="sign-up.html">Đăng ký</a></li>
+            <li><a class="dropdown-item" href="${trang("login.html")}">Đăng nhập</a></li>
+            <li><a class="dropdown-item" href="${trang("sign-up.html")}">Đăng ký</a></li>
         `;
     }
 });
